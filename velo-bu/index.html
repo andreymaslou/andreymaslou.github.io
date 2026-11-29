@@ -220,13 +220,13 @@
         <ellipse cx="428" cy="109.5" rx="12" ry="2.0" fill="#020c05" opacity=".68" filter="url(#contact-blur)"/>
       </g>
 
-      <!-- 3. Under MTB Bike (leveled so BOTH rear & front wheels stand solidly on ground!) -->
+      <!-- 3. Under MTB Bike (natural 3/4 perspective: rear wheel slightly further back, front wheel closer) -->
       <g opacity=".95">
-        <ellipse cx="561" cy="113.2" rx="48" ry="4.6" fill="#031409" opacity=".44" filter="url(#ground-blur)"/>
-        <!-- Sharp contact shadow under grounded rear wheel -->
-        <ellipse cx="531" cy="112.8" rx="16" ry="2.2" fill="#020c05" opacity=".80" filter="url(#contact-blur)"/>
-        <!-- Sharp contact shadow under grounded front wheel -->
-        <ellipse cx="590" cy="113.6" rx="16" ry="2.2" fill="#020c05" opacity=".82" filter="url(#contact-blur)"/>
+        <ellipse cx="563" cy="112.5" rx="48" ry="4.6" fill="#031409" opacity=".42" filter="url(#ground-blur)"/>
+        <!-- Softer perspective contact shadow under rear wheel -->
+        <ellipse cx="529" cy="106.5" rx="15" ry="2.2" fill="#020c05" opacity=".55" filter="url(#ground-blur)"/>
+        <!-- Sharp dark contact shadow under front wheel -->
+        <ellipse cx="589" cy="113.6" rx="16" ry="2.2" fill="#020c05" opacity=".82" filter="url(#contact-blur)"/>
       </g>
 
       <!-- Top & bottom structural border trim -->
@@ -251,11 +251,9 @@
         </text>
       </g>
 
-      <!-- RIGHT SILHOUETTES: Scooter + MTB Bike (rotated -11 deg around front wheel so rear wheel drops to ground!) -->
+      <!-- RIGHT SILHOUETTES: Scooter + MTB Bike (upright in original 3/4 perspective!) -->
       <use href="#outlined-scooter" x="406" y="6" width="102" height="108" filter="url(#soft-shadow)"/>
-      <g transform="rotate(-11 590 112)">
-        <use href="#bike" x="506" y="11" width="101" height="104" filter="url(#soft-shadow)"/>
-      </g>
+      <use href="#bike" x="508" y="8" width="102" height="106" filter="url(#soft-shadow)"/>
     </g>
 
     <!-- =========================================================
