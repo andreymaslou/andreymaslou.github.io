@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELO BU — Проєкт фасаду (Brand DNA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e12;
+    --surface: #131820;
+    --surface-2: #1a212b;
+    --border: #2a3442;
+    --text: #eef3f7;
+    --muted: #98a6b5;
+    --accent: #00e5ff;
+    --accent-2: #ff2a9d;
+    font-family: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  main {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: clamp(14px, 2.8vw, 32px);
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px 20px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 900;
+    letter-spacing: .02em;
+  }
+  h1 span {
+    background: linear-gradient(90deg, #00e5ff, #ff2a9d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .badge-rec {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: rgba(0, 229, 255, .15);
+    color: #5ef2ff;
+    border: 1px solid rgba(0, 229, 255, .35);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* Theme cards */
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .theme-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .theme-card:hover { background: var(--surface-2); }
+  .theme-card:has(input:checked) {
+    border-color: var(--accent);
+    background: #17202b;
+    box-shadow: 0 0 0 1px rgba(0, 229, 255, .28);
+  }
+  .theme-card[data-theme="graphite-lime"]:has(input:checked) {
+    border-color: #9ce81a;
+    box-shadow: 0 0 0 1px rgba(156, 232, 26, .28);
+  }
+  .theme-card[data-theme="emerald-pro"]:has(input:checked) {
+    border-color: #36d458;
+    box-shadow: 0 0 0 1px rgba(54, 212, 88, .28);
+  }
+  .theme-card input {
+    position: absolute; opacity: 0; width: 1px; height: 1px;
+  }
+  .swatch {
+    width: 74px;
+    height: 44px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.12);
+    background: #0a0d11;
+    display: block;
+  }
+  .theme-meta b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .theme-meta small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .group-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #10151c;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #d6e0ea;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s, border-color .15s;
+  }
+  .chip:hover { background: var(--surface-2); }
+  .chip:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(0, 229, 255, .10);
+    color: #fff;
+  }
+  .chip input { margin: 0; accent-color: var(--accent); }
+
+  /* Stage */
+  figure { margin: 0; }
+  .stage-wrap {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0d1117;
+    box-shadow: 0 18px 46px rgba(0,0,0,.45);
+  }
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .notes-grid {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .note-card strong {
+    display: block;
+    color: var(--text);
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+
+  /* SVG Typography classes */
+  .f-brand { font-family: "Montserrat", "Arial Black", sans-serif; font-weight: 900; font-style: italic; }
+  .f-cond { font-family: "Oswald", "Arial Narrow", "Segoe UI", sans-serif; font-weight: 700; }
+  .f-sans { font-family: "Montserrat", "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  .f-heavy { font-family: "Montserrat", "Segoe UI", Arial, sans-serif; font-weight: 800; }
+
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .opening { fill: none; stroke: #5a6c7d; stroke-width: 1.2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+
+  /* Dusk lighting effect */
+  .dusk-mode #storefront-image {
+    filter: brightness(.54) contrast(1.14) saturate(.92);
+  }
+  .dusk-mode #sign-dusk-glow { opacity: 1 !important; }
+  .dusk-mode .panel-shadow { opacity: .72 !important; }
+
+  @media (max-width: 860px) {
+    .themes { grid-template-columns: 1fr; }
+    .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .divider { display: none; }
+  }
+
+  .concept-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.10);
+  }
+  .concept-nav a {
+    text-decoration: none; font-size: 13px; font-weight: 700;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18); color: #cfdce4; background: rgba(255,255,255,.04);
+  }
+  .concept-nav a.active {
+    background: #00e5ff; color: #071419; border-color: #00e5ff;
+  }
+
+</style>
+</head>
+<body>
+
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <defs>
+    <!-- Subtle diagonal carbon weave pattern -->
+    <pattern id="carbon-pat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="8" height="8" fill="none"/>
+      <rect x="0" y="0" width="4" height="4" fill="#ffffff" fill-opacity=".025"/>
+      <rect x="4" y="4" width="4" height="4" fill="#ffffff" fill-opacity=".025"/>
+      <line x1="0" y1="0" x2="8" y2="0" stroke="#000000" stroke-opacity=".22" stroke-width=".7"/>
+    </pattern>
+
+    <!-- THEME 1: BRAND DNA gradients -->
+    <linearGradient id="t1-top-bg" x1="0" y1="0" x2="1" y2=".35">
+      <stop offset="0%" stop-color="#090d12"/>
+      <stop offset="48%" stop-color="#121821"/>
+      <stop offset="100%" stop-color="#0d1118"/>
+    </linearGradient>
+    <radialGradient id="t1-bike-glow" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#ff6a00" stop-opacity=".35"/>
+      <stop offset="55%" stop-color="#ff3b00" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#ff3b00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="t1-cyan-wash" cx="0%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="t1-mag-wash" cx="100%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#ff2a9d" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#ff2a9d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t1-neon-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="50%" stop-color="#2c3a4a"/>
+      <stop offset="100%" stop-color="#ff2a9d"/>
+    </linearGradient>
+    <linearGradient id="t1-bu-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="55%" stop-color="#7c8cff"/>
+      <stop offset="100%" stop-color="#ff2a9d"/>
+    </linearGradient>
+    <linearGradient id="t1-pillar-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0d12"/>
+      <stop offset="28%" stop-color="#131922"/>
+      <stop offset="76%" stop-color="#10151d"/>
+      <stop offset="100%" stop-color="#080a0e"/>
+    </linearGradient>
+
+    <!-- THEME 2: GRAPHITE + LIME gradients -->
+    <linearGradient id="t2-top-bg" x1="0" y1="0" x2="1" y2=".4">
+      <stop offset="0%" stop-color="#111618"/>
+      <stop offset="55%" stop-color="#1b2226"/>
+      <stop offset="100%" stop-color="#12181a"/>
+    </linearGradient>
+    <radialGradient id="t2-bike-glow" cx="50%" cy="62%" r="55%">
+      <stop offset="0%" stop-color="#9ce81a" stop-opacity=".22"/>
+      <stop offset="60%" stop-color="#ff7a00" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t2-pillar-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101517"/>
+      <stop offset="30%" stop-color="#192124"/>
+      <stop offset="75%" stop-color="#161d20"/>
+      <stop offset="100%" stop-color="#0d1113"/>
+    </linearGradient>
+
+    <!-- THEME 3: EMERALD 2.0 gradients -->
+    <linearGradient id="t3-top-bg" x1="0" y1="0" x2="1" y2=".6">
+      <stop offset="0%" stop-color="#042b18"/>
+      <stop offset="55%" stop-color="#0a522a"/>
+      <stop offset="100%" stop-color="#063b1f"/>
+    </linearGradient>
+    <linearGradient id="t3-mid-card" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0%" stop-color="#7ce024"/>
+      <stop offset="100%" stop-color="#48b81e"/>
+    </linearGradient>
+    <linearGradient id="t3-pillar-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#042615"/>
+      <stop offset="100%" stop-color="#083d20"/>
+    </linearGradient>
+
+    <!-- Dusk floodlight gradient -->
+    <linearGradient id="dusk-lamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity=".15"/>
+    </linearGradient>
+
+    <!-- Clip paths -->
+    <clipPath id="clip-top"><rect width="620" height="120"/></clipPath>
+    <clipPath id="clip-left">
+      <path clip-rule="evenodd" d="M0 0 H110 V300 H0 Z M50 50 H67 V66 H50 Z"/>
+    </clipPath>
+    <clipPath id="clip-right"><rect width="80" height="300"/></clipPath>
+
+    <!-- Reusable crisp vector icons -->
+    <g id="ico-bike">
+      <circle cx="8" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2.1"/>
+      <circle cx="28" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2.1"/>
+      <path d="M8 18 L15 9 H23 L28 18 M15 9 L18 18 H8 M21 6 H25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="ico-wrench">
+      <path d="M21 5.5 A5.5 5.5 0 0 0 13.7 12.6 L6.2 20.1 A2 2 0 0 0 9 22.9 L16.5 15.4 A5.5 5.5 0 0 0 23.6 8.1 L20.4 11.3 L17.8 8.7 Z" fill="currentColor"/>
+    </g>
+
+    <!-- Preserved Viber QR -->
+    <g id="qr-code">
+      <rect width="33" height="33" fill="#fff"/>
+      <path d="M4 4h7v1h-7zM12 4h2v1h-2zM16 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h5v1h-5zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h2v1h-2zM17 7h2v1h-2zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h2v1h-2zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h3v1h-3zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM12 11h1v1h-1zM14 11h4v1h-4zM19 11h1v1h-1zM4 12h2v1h-2zM7 12h2v1h-2zM10 12h1v1h-1zM13 12h2v1h-2zM19 12h2v1h-2zM22 12h1v1h-1zM28 12h1v1h-1zM5 13h3v1h-3zM9 13h1v1h-1zM13 13h4v1h-4zM19 13h1v1h-1zM23 13h2v1h-2zM26 13h1v1h-1zM7 14h1v1h-1zM10 14h3v1h-3zM14 14h2v1h-2zM17 14h4v1h-4zM22 14h5v1h-5zM28 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM12 15h5v1h-5zM18 15h1v1h-1zM21 15h2v1h-2zM25 15h2v1h-2zM28 15h1v1h-1zM7 16h1v1h-1zM9 16h2v1h-2zM12 16h2v1h-2zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM12 17h1v1h-1zM15 17h2v1h-2zM19 17h2v1h-2zM24 17h2v1h-2zM4 18h2v1h-2zM7 18h2v1h-2zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h2v1h-2zM19 18h1v1h-1zM21 18h2v1h-2zM24 18h1v1h-1zM26 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM11 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM22 19h2v1h-2zM25 19h2v1h-2zM4 20h2v1h-2zM8 20h1v1h-1zM10 20h1v1h-1zM14 20h2v1h-2zM17 20h8v1h-8zM26 20h1v1h-1zM28 20h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM18 21h3v1h-3zM24 21h1v1h-1zM26 21h1v1h-1zM4 22h7v1h-7zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h2v1h-2zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM17 23h4v1h-4zM24 23h1v1h-1zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM12 24h2v1h-2zM19 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h5v1h-5zM22 25h1v1h-1zM27 25h2v1h-2zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM14 26h3v1h-3zM20 26h1v1h-1zM24 26h5v1h-5zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM23 27h2v1h-2zM26 27h3v1h-3zM4 28h7v1h-7zM12 28h2v1h-2zM15 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1z" fill="#090b0a" shape-rendering="crispEdges"/>
+    </g>
+
+    <!-- Shared bike cutout image -->
+    <image id="bike-cutout" href="assets/bike.png" x="376" y="4" width="232" height="112" preserveAspectRatio="xMidYMid meet"/>
+
+    <!-- =========================================================
+         TOP FRIEZE (620 x 120 cm)
+    ========================================================== -->
+    <g id="panel-top" clip-path="url(#clip-top)">
+      <rect id="top-bg-rect" width="620" height="120" fill="url(#t1-top-bg)"/>
+      <rect width="620" height="120" fill="url(#carbon-pat)"/>
+      <!-- Ambient glows -->
+      <rect id="top-left-glow" width="260" height="120" fill="url(#t1-cyan-wash)"/>
+      <rect id="top-right-glow" x="360" width="260" height="120" fill="url(#t1-mag-wash)"/>
+      <!-- Diagonal speed geometry (starts cleanly at x=362..392, well clear of text!) -->
+      <path id="top-slash-1" d="M362 0 H382 L346 120 H326 Z" fill="#00e5ff" opacity=".12"/>
+      <path id="top-slash-2" d="M388 0 H394 L358 120 H352 Z" fill="#00e5ff" opacity=".48"/>
+      <path id="top-right-panel" d="M394 0 H620 V120 H358 Z" fill="#000000" opacity=".22"/>
+      <!-- Glow pool behind bike -->
+      <ellipse id="top-bike-aura" cx="494" cy="70" rx="132" ry="56" fill="url(#t1-bike-glow)"/>
+      <!-- Subtle floor reflection line under bike -->
+      <ellipse id="top-bike-shadow" cx="494" cy="111" rx="92" ry="3.8" fill="#000000" opacity=".65"/>
+      <!-- Top & bottom neon accent trim -->
+      <rect id="top-trim-t" x="0" y="0" width="620" height="3.2" fill="url(#t1-neon-bar)"/>
+      <rect id="top-trim-b" x="0" y="117" width="620" height="3" fill="url(#t1-neon-bar)"/>
+
+      <!-- LEFT/CENTER TYPOGRAPHY HIERARCHY (strictly within x: 24..344) -->
+      <!-- Row 1: Brand Wordmark + Origin Pill -->
+      <text class="f-brand" x="22" y="45" font-size="38" letter-spacing="1">
+        <tspan id="top-velo-txt" fill="#ffffff">VELO</tspan><tspan id="top-bu-txt" fill="url(#t1-bu-grad)"> BU</tspan>
+      </text>
+      <g transform="translate(216 17)">
+        <rect id="origin-pill" x="0" y="0" width="124" height="26" rx="4" fill="#18222e" stroke="#00e5ff" stroke-opacity=".55" stroke-width="1"/>
+        <!-- Subtle German micro-flag stripe -->
+        <rect x="7" y="6" width="3.5" height="4.6" fill="#181818"/>
+        <rect x="7" y="10.6" width="3.5" height="4.6" fill="#dd1c1a"/>
+        <rect x="7" y="15.2" width="3.5" height="4.6" fill="#ffcc00"/>
+        <text id="origin-txt" class="f-heavy" x="16" y="17.5" font-size="11" letter-spacing=".7" fill="#eaf6ff" data-max-w="100">З НІМЕЧЧИНИ</text>
+      </g>
+
+      <!-- Row 2: HERO PRODUCT LINE (fits cleanly within 318cm width!) -->
+      <text id="hero-offer" class="f-cond" x="24" y="80" font-size="25.5" letter-spacing=".8" fill="#ffffff" data-max-w="318">ВЕЛОСИПЕДИ ТА САМОКАТИ</text>
+
+      <!-- Row 3: 4 Core Services bar -->
+      <g transform="translate(24 91)">
+        <rect id="svc-bar-bg" x="0" y="0" width="318" height="20" rx="3" fill="#ffffff" fill-opacity=".07"/>
+        <text id="svc-bar-txt" class="f-heavy" x="159" y="13.8" text-anchor="middle" font-size="9.5" letter-spacing=".9" fill="#ffae42" data-max-w="302">ПРОДАЖ  •  РЕМОНТ  •  ЗАПЧАСТИНИ  •  ПРОКАТ</text>
+      </g>
+
+      <!-- RIGHT HERO VISUAL: Scott MTB Bike -->
+      <use href="#bike-cutout"/>
+
+      <!-- Dusk lamp light overlay -->
+      <rect id="sign-dusk-glow" width="620" height="120" fill="url(#dusk-lamp)" opacity="0"/>
+    </g>
+
+    <!-- =========================================================
+         LEFT PILLAR (110 x 300 cm, cutout 17x16 at 50..67, 50..66)
+    ========================================================== -->
+    <g id="panel-left" clip-path="url(#clip-left)">
+      <rect id="left-bg" width="110" height="300" fill="url(#t1-pillar-bg)"/>
+      <rect width="110" height="300" fill="url(#carbon-pat)"/>
+
+      <!-- Top dark cap (y: 0..82) — cleanly hides 17x16 electrical box! -->
+      <path id="left-top-cap" d="M0 0 H110 V74 L0 84 Z" fill="#070a0e" opacity=".9"/>
+      <path id="left-top-line" d="M0 84 L110 74" stroke="#00e5ff" stroke-width="1.8" opacity=".85"/>
+      <text id="left-top-tag" class="f-heavy" x="58" y="30" text-anchor="middle" font-size="7.5" letter-spacing="2" fill="#89a3b5">VELO BU</text>
+
+      <!-- Emerald 2.0 bright middle card (y: 75..246) -->
+      <path id="left-mid-card" d="M0 85 L110 75 V244 L0 254 Z" fill="url(#t3-mid-card)" opacity="0"/>
+
+      <!-- Signature vertical outer neon strip (left edge) -->
+      <rect id="left-edge-bar" x="0" y="0" width="5.5" height="300" fill="#00e5ff"/>
+      <rect id="left-edge-glow" x="5.5" y="0" width="10" height="300" fill="#00e5ff" opacity=".12"/>
+
+      <!-- GOLDEN EYE-LEVEL ZONE (y: 86..238 => 62..214 cm from ground) -->
+      <g id="left-icon" transform="translate(42 84) scale(0.84)" color="#00e5ff">
+        <use href="#ico-bike"/>
+      </g>
+      <text id="left-h1" class="f-cond" x="58" y="126" text-anchor="middle" font-size="24.5" letter-spacing="1.2" fill="#ffffff" data-max-w="90">ПРОКАТ</text>
+      <text id="left-h2" class="f-heavy" x="58" y="139" text-anchor="middle" font-size="8.8" letter-spacing="1" fill="#00e5ff" data-max-w="90">ВЕЛОСИПЕДІВ</text>
+      <line id="left-div1" x1="18" y1="146" x2="98" y2="146" stroke="#ffffff" stroke-opacity=".24" stroke-width="1"/>
+      <text id="left-ph1" class="f-cond" x="58" y="162" text-anchor="middle" font-size="13.2" letter-spacing=".4" fill="#ffae42" data-max-w="92">(050) 569 33 63</text>
+      <text id="left-ph2" class="f-cond" x="58" y="177" text-anchor="middle" font-size="13.2" letter-spacing=".4" fill="#ffffff" data-max-w="92">(097) 517 60 08</text>
+
+      <!-- Ergonomic Viber QR (height ~76..114 cm from ground, cleanly above bottom cap!) -->
+      <g id="left-qr-wrap" transform="translate(38 185)">
+        <rect id="left-qr-frame" x="-3" y="-3" width="44" height="44" rx="4" fill="#ffffff"/>
+        <g transform="scale(1.1515)"><use href="#qr-code"/></g>
+      </g>
+      <text id="left-qr-lbl" class="f-heavy" x="58" y="236" text-anchor="middle" font-size="7.2" letter-spacing="1.4" fill="#8adfff" data-max-w="90">VIBER · ЗАПИС</text>
+
+      <!-- Bottom Splash/Dirt Zone (y: 245..300 => 0..55 cm from ground: NO text!) -->
+      <path id="left-bot-cap" d="M0 255 L110 245 V300 H0 Z" fill="#070a0e" opacity=".92"/>
+      <path id="left-bot-slash1" d="M0 269 L110 258 V267 L0 278 Z" fill="#00e5ff" opacity=".88"/>
+      <path id="left-bot-slash2" d="M0 283 L110 272 V276 L0 287 Z" fill="#00e5ff" opacity=".32"/>
+    </g>
+
+    <!-- =========================================================
+         RIGHT PILLAR (80 x 300 cm -> safe inner width: x=6..70, center=38, maxW=62)
+    ========================================================== -->
+    <g id="panel-right" clip-path="url(#clip-right)">
+      <rect id="right-bg" width="80" height="300" fill="url(#t1-pillar-bg)"/>
+      <rect width="80" height="300" fill="url(#carbon-pat)"/>
+
+      <!-- Top dark cap -->
+      <path id="right-top-cap" d="M0 0 H80 V82 L0 74 Z" fill="#070a0e" opacity=".9"/>
+      <path id="right-top-line" d="M0 74 L80 82" stroke="#ff2a9d" stroke-width="1.8" opacity=".85"/>
+
+      <!-- Emerald 2.0 bright middle card -->
+      <path id="right-mid-card" d="M0 75 L80 83 V253 L0 245 Z" fill="url(#t3-mid-card)" opacity="0"/>
+
+      <!-- Signature vertical outer neon strip (right edge: x=75..80) -->
+      <rect id="right-edge-bar" x="75" y="0" width="5" height="300" fill="#ff2a9d"/>
+      <rect id="right-edge-glow" x="66" y="0" width="9" height="300" fill="#ff2a9d" opacity=".12"/>
+
+      <!-- Top icon + label in dark cap -->
+      <g id="right-top-icon" transform="translate(26 22) scale(1.02)" color="#ff2a9d">
+        <use href="#ico-wrench"/>
+      </g>
+      <text id="right-top-tag" class="f-heavy" x="38" y="62" text-anchor="middle" font-size="6.8" letter-spacing="1.2" fill="#9eb0be" data-max-w="64">МАЙСТЕРНЯ</text>
+
+      <!-- VARIANT A: ELECTRO REPAIR (strictly fitted to maxW=62!) -->
+      <g id="right-copy-electro">
+        <text id="right-a-h1" class="f-cond" x="38" y="106" text-anchor="middle" font-size="18.5" letter-spacing=".8" fill="#ffffff" data-max-w="62">РЕМОНТ</text>
+        <text id="right-a-sub" class="f-heavy" x="38" y="117" text-anchor="middle" font-size="5.8" letter-spacing=".35" fill="#ff2a9d" data-max-w="64">ЕЛЕКТРОТРАНСПОРТУ</text>
+        <line id="right-a-div" x1="8" y1="124" x2="68" y2="124" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+
+        <g id="right-a-list" class="f-cond" font-size="8.6" letter-spacing=".2" fill="#eef4f8" text-anchor="middle">
+          <text x="38" y="139" data-max-w="63">ЕЛЕКТРОВЕЛОСИПЕДИ</text>
+          <text x="38" y="153" data-max-w="63">ЕЛЕКТРОСАМОКАТИ</text>
+          <text x="38" y="167" data-max-w="63">МОТОР-КОЛЕСА</text>
+          <text x="38" y="181" data-max-w="63">ВЕЛОДВИГУНИ</text>
+          <text x="38" y="195" data-max-w="63">ГІРОСКУТЕРИ</text>
+        </g>
+
+        <!-- Conversion service badge (cleanly inside x:6..70, ends at y=233) -->
+        <rect id="right-a-pill" x="6" y="205" width="64" height="27" rx="3" fill="#ff2a9d" fill-opacity=".18" stroke="#ff2a9d" stroke-opacity=".7" stroke-width=".9"/>
+        <text id="right-a-p1" class="f-heavy" x="38" y="216" text-anchor="middle" font-size="5.6" letter-spacing=".15" fill="#ffffff" data-max-w="58">ЕЛЕКТРООБЛАШТУВАННЯ</text>
+        <text id="right-a-p2" class="f-sans" x="38" y="226" text-anchor="middle" font-size="5.3" letter-spacing=".15" fill="#ffd2ec" data-max-w="58">ВАШОГО ВЕЛОСИПЕДА</text>
+      </g>
+
+      <!-- VARIANT B: FROM HAND SKETCH (Обслуговування / Тюнінг / Обмін / Викуп) -->
+      <g id="right-copy-sketch" style="display:none">
+        <text id="right-b-h1" class="f-cond" x="38" y="106" text-anchor="middle" font-size="18" letter-spacing=".8" fill="#ffffff" data-max-w="62">СЕРВІС</text>
+        <line id="right-b-div" x1="8" y1="114" x2="68" y2="114" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+
+        <g id="right-b-cards">
+          <rect class="rb-box" x="6" y="122" width="64" height="22" rx="3" fill="#ffffff" fill-opacity=".08"/>
+          <text class="f-cond rb-txt" x="38" y="136.5" text-anchor="middle" font-size="8.4" letter-spacing=".2" fill="#ffffff" data-max-w="58">ОБСЛУГОВУВАННЯ</text>
+
+          <rect class="rb-box" x="6" y="150" width="64" height="22" rx="3" fill="#ffffff" fill-opacity=".08"/>
+          <text class="f-cond rb-txt" x="38" y="165" text-anchor="middle" font-size="12" letter-spacing="1" fill="#ffffff" data-max-w="58">ТЮНІНГ</text>
+
+          <rect class="rb-box" x="6" y="178" width="64" height="22" rx="3" fill="#ffffff" fill-opacity=".08"/>
+          <text class="f-cond rb-txt" x="38" y="193" text-anchor="middle" font-size="12" letter-spacing="1" fill="#ffffff" data-max-w="58">ОБМІН</text>
+
+          <rect class="rb-box-accent" x="6" y="206" width="64" height="24" rx="3" fill="#ff2a9d" fill-opacity=".22" stroke="#ff2a9d" stroke-opacity=".75" stroke-width="1"/>
+          <text class="f-cond rb-txt-accent" x="38" y="222" text-anchor="middle" font-size="12.5" letter-spacing="1.2" fill="#ffae42" data-max-w="58">ВИКУП</text>
+        </g>
+      </g>
+
+      <!-- Bottom Splash/Dirt Zone (y: 245..300) -->
+      <path id="right-bot-cap" d="M0 245 L80 255 V300 H0 Z" fill="#070a0e" opacity=".92"/>
+      <path id="right-bot-slash1" d="M0 258 L80 269 V278 L0 267 Z" fill="#ff2a9d" opacity=".88"/>
+      <path id="right-bot-slash2" d="M0 272 L80 283 V287 L0 276 Z" fill="#ff2a9d" opacity=".32"/>
+    </g>
+  </defs>
+</svg>
+
+<main>
+  <nav class="concept-nav"><a href="./">1. Силуети (Лайм / Ліс / Карбон)</a><a class="active" href="./brand.html">2. Фото байка (Brand DNA / Графіт)</a></nav>
+  <header>
+    <div>
+      <h1>VELO BU · <span>Фасад 2026</span></h1>
+      <p class="subtitle">3 цілісні напрямки з урахуванням бренду, читабельності з дороги (30 м), CMYK-друку та висотних зон</p>
+    </div>
+  </header>
+
+  <!-- 3 Theme Switchers -->
+  <div class="themes" role="radiogroup" aria-label="Стиль фасаду">
+    <label class="theme-card" data-theme="brand-dna">
+      <input type="radio" name="theme" value="brand-dna" checked>
+      <svg class="swatch" viewBox="0 0 74 44">
+        <rect width="74" height="44" fill="#0d1117"/>
+        <rect x="4" y="4" width="66" height="12" fill="#131922"/>
+        <rect x="4" y="4" width="66" height="2" fill="url(#t1-neon-bar)"/>
+        <rect x="4" y="16" width="12" height="24" fill="#131922"/>
+        <rect x="4" y="16" width="2.2" height="24" fill="#00e5ff"/>
+        <rect x="59" y="16" width="11" height="24" fill="#131922"/>
+        <rect x="68" y="16" width="2" height="24" fill="#ff2a9d"/>
+        <circle cx="54" cy="10" r="3.2" fill="#ff7a00"/>
+      </svg>
+      <div class="theme-meta">
+        <b>Brand DNA <span class="badge-rec">Топ</span></b>
+        <small>Карбон + Cyan/Magenta + Оранж. 100% у стилі візитки й промо</small>
+      </div>
+    </label>
+
+    <label class="theme-card" data-theme="graphite-lime">
+      <input type="radio" name="theme" value="graphite-lime">
+      <svg class="swatch" viewBox="0 0 74 44">
+        <rect width="74" height="44" fill="#111618"/>
+        <rect x="4" y="4" width="66" height="12" fill="#1b2226"/>
+        <path d="M40 4 H48 L43 16 H35 Z" fill="#9ce81a"/>
+        <rect x="4" y="16" width="12" height="24" fill="#182023"/>
+        <rect x="4" y="16" width="2.2" height="24" fill="#9ce81a"/>
+        <rect x="59" y="16" width="11" height="24" fill="#182023"/>
+        <rect x="68" y="16" width="2" height="24" fill="#9ce81a"/>
+      </svg>
+      <div class="theme-meta">
+        <b>Графіт + Лайм</b>
+        <small>Антрацит + чистий CMYK-лайм. Макс. контраст вдень без рожевого</small>
+      </div>
+    </label>
+
+    <label class="theme-card" data-theme="emerald-pro">
+      <input type="radio" name="theme" value="emerald-pro">
+      <svg class="swatch" viewBox="0 0 74 44">
+        <rect width="74" height="44" fill="#042615"/>
+        <rect x="4" y="4" width="66" height="12" fill="#0a522a"/>
+        <rect x="4" y="16" width="12" height="24" fill="#052d19"/>
+        <rect x="4" y="21" width="12" height="13" fill="#68d624"/>
+        <rect x="59" y="16" width="11" height="24" fill="#052d19"/>
+        <rect x="59" y="21" width="11" height="13" fill="#68d624"/>
+      </svg>
+      <div class="theme-meta">
+        <b>Ізумруд 2.0</b>
+        <small>Прокачка зеленого варіанту: темні верх/низ + чиста середина</small>
+      </div>
+    </label>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="group">
+      <span class="group-title">Вид</span>
+      <label class="chip"><input type="radio" name="view" value="photo" checked> На фото</label>
+      <label class="chip"><input type="radio" name="view" value="elevation"> Схема 1:1</label>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <span class="group-title">Права колона</span>
+      <label class="chip"><input type="radio" name="rcopy" value="electro" checked> Електроремонт</label>
+      <label class="chip"><input type="radio" name="rcopy" value="sketch"> З ескізу (ТО/Тюнінг/Обмін)</label>
+    </div>
+    <div class="divider"></div>
+    <div class="group">
+      <span class="group-title">Шари</span>
+      <label class="chip"><input type="checkbox" data-layer="top" checked> Верх</label>
+      <label class="chip"><input type="checkbox" data-layer="left" checked> Ліво</label>
+      <label class="chip"><input type="checkbox" data-layer="right" checked> Право</label>
+      <label class="chip"><input type="checkbox" id="opt-vitrine" checked> Вітрина (приклад)</label>
+      <label class="chip"><input type="checkbox" id="opt-dusk"> Сутінки</label>
+      <label class="chip"><input type="checkbox" id="opt-guides"> Зони висот</label>
+    </div>
+  </div>
+
+  <!-- PHOTO VIEW -->
+  <figure id="photo">
+    <div class="stage-wrap" id="photo-stage">
+      <svg class="art" viewBox="236 48 733 440" role="img" aria-label="Проєкт фасаду VELO BU на реальному фото">
+        <image id="storefront-image" href="assets/storefront.jpg" width="1280" height="591"/>
+
+        <!-- Optional clean Vitrine styling (removes old red sticker + styles lower panels & door transom) -->
+        <g id="vitrine-photo-layer">
+          <!-- Clean up old red sticker on middle glass pane -->
+          <rect x="552" y="280" width="105" height="113" fill="#182028" fill-opacity=".93"/>
+          <path d="M552 280 L657 280 L657 322 L552 346 Z" fill="#ffffff" fill-opacity=".05"/>
+          <!-- Subtle glass tint on left pane -->
+          <rect x="432" y="280" width="114" height="113" fill="#121820" fill-opacity=".28"/>
+          <!-- Glass decal on middle glass (strictly inside 105px width!) -->
+          <g transform="translate(604.5 316)" text-anchor="middle">
+            <text class="f-heavy" y="0" font-size="6.1" letter-spacing="1" fill="#00e5ff" id="vit-accent-1">ГРАФІК РОБОТИ</text>
+            <text class="f-cond" y="13" font-size="9.2" letter-spacing=".6" fill="#ffffff">ПН–СБ  09:00 – 19:00</text>
+            <text class="f-sans" y="23" font-size="5.6" letter-spacing=".3" fill="#b7c6d4">НД — ЗА ДОМОВЛЕНІСТЮ</text>
+            <line x1="-34" y1="30" x2="34" y2="30" stroke="#ffffff" stroke-opacity=".25" stroke-width=".7"/>
+            <text class="f-heavy" y="41" font-size="4.8" letter-spacing=".6" fill="#d8e4ee">ОБСЛУГОВУВАННЯ · ТЮНІНГ</text>
+            <text class="f-heavy" y="50" font-size="5.4" letter-spacing="1" fill="#ffae42">ОБМІН · ВИКУП</text>
+          </g>
+          <!-- Lower solid white sandwich panels wrapped in clean matte dark graphite vinyl -->
+          <rect x="432" y="401" width="114" height="41" fill="#12171e" fill-opacity=".96"/>
+          <rect x="552" y="401" width="105" height="41" fill="#12171e" fill-opacity=".96"/>
+          <rect x="432" y="401" width="114" height="2" fill="#00e5ff" opacity=".85" id="vit-line-1"/>
+          <rect x="552" y="401" width="105" height="2" fill="#ff2a9d" opacity=".85" id="vit-line-2"/>
+          <text class="f-heavy" x="489" y="425" text-anchor="middle" font-size="7.8" letter-spacing="1.6" fill="#b2c1cf">SHIMANO · SRAM</text>
+          <text class="f-heavy" x="604.5" y="425" text-anchor="middle" font-size="7.8" letter-spacing="1.6" fill="#b2c1cf">SCOTT · BOSCH</text>
+          <!-- Door transom clean vinyl -->
+          <rect x="668" y="234" width="100" height="39" fill="#0f141b" fill-opacity=".94"/>
+          <text class="f-cond" x="718" y="258" text-anchor="middle" font-size="11.5" letter-spacing="2" fill="#ffffff">ВХІД · СЕРВІС</text>
+        </g>
+
+        <!-- Drop shadow under top frieze onto roller shutter box -->
+        <polygon class="panel-shadow" points="313,191 861,194 861,202 313,199" fill="#000" opacity=".40"/>
+
+        <!-- Banners projected onto real photo -->
+        <use href="#panel-top" data-banner="top" transform="matrix(.88387 .003226 -.016667 .91667 315 81)"/>
+        <use href="#panel-left" data-banner="left" transform="matrix(.93636 .00909 -.006667 .916667 313 191)"/>
+        <use href="#panel-right" data-banner="right" transform="matrix(.9 0 -.003333 .89 789 194)"/>
+
+        <!-- Ergonomic Height Guides on Photo -->
+        <g id="guides-photo" style="display:none" pointer-events="none">
+          <line x1="295" y1="264" x2="882" y2="266" stroke="#00e5ff" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <rect x="242" y="254" width="52" height="16" rx="3" fill="#091318" stroke="#00e5ff" stroke-width=".8"/>
+          <text x="268" y="265" text-anchor="middle" font-size="8.5" font-weight="700" fill="#00e5ff">220 см</text>
+
+          <line x1="295" y1="416" x2="882" y2="412" stroke="#ff9c2a" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <rect x="242" y="407" width="52" height="16" rx="3" fill="#1a1208" stroke="#ff9c2a" stroke-width=".8"/>
+          <text x="268" y="418" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ff9c2a">55 см</text>
+
+          <rect x="888" y="220" width="76" height="22" rx="3" fill="#0b1117" fill-opacity=".9" stroke="#62788a" stroke-width=".7"/>
+          <text x="926" y="234" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b7c6d4">Щиток (17×16)</text>
+
+          <rect x="888" y="324" width="76" height="24" rx="3" fill="#081a14" fill-opacity=".92" stroke="#36d458" stroke-width=".8"/>
+          <text x="926" y="335" text-anchor="middle" font-size="7.5" font-weight="800" fill="#5ef284">ЗОЛОТА ЗОНА</text>
+          <text x="926" y="344" text-anchor="middle" font-size="6.5" fill="#b7e8c4">Очі + QR (60–220)</text>
+
+          <rect x="888" y="432" width="76" height="22" rx="3" fill="#1d110a" fill-opacity=".92" stroke="#ff6a2a" stroke-width=".8"/>
+          <text x="926" y="446" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ff9c6a">Брудна зона</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>
+      <span>Розміри збережено 1:1 за ескізом: верх <strong>620 × 120 см</strong>, ліво <strong>110 × 300 см</strong> (виріз 17×16 см), право <strong>80 × 300 см</strong>.</span>
+      <span>Перемикайте стиль, праву колону та вітрину зверху ↑</span>
+    </figcaption>
+  </figure>
+
+  <!-- ELEVATION VIEW -->
+  <figure id="elevation" hidden>
+    <div class="stage-wrap">
+      <svg class="art" viewBox="0 0 700 478" role="img" aria-label="Схема фасаду 1:1">
+        <g transform="translate(40 28)">
+          <rect class="opening" x="110" y="120" width="430" height="300"/>
+          <text x="325" y="264" text-anchor="middle" fill="#6f8091" font-size="14" font-weight="700">ПРОРІЗ ВІТРИНИ · 430 × 300 см</text>
+          <text x="325" y="284" text-anchor="middle" fill="#4f5f6e" font-size="11">Нижні глухі панелі + двері</text>
+
+          <use href="#panel-top" data-banner="top"/>
+          <use href="#panel-left" data-banner="left" x="0" y="120"/>
+          <use href="#panel-right" data-banner="right" x="540" y="120"/>
+
+          <!-- Show physical 17x16 electrical cutout marker on blueprint -->
+          <rect x="50" y="170" width="17" height="16" fill="#2b333b" stroke="#89a3b5" stroke-width="1" stroke-dasharray="2 2"/>
+
+          <!-- Dimension ticks -->
+          <g fill="#7e91a3" font-size="10" font-weight="700" text-anchor="middle">
+            <text x="310" y="-10">620 см</text>
+            <text x="55" y="438">110 см</text>
+            <text x="325" y="438">430 см</text>
+            <text x="580" y="438">80 см</text>
+            <text x="-20" y="64" transform="rotate(-90 -20 64)">120</text>
+            <text x="-20" y="270" transform="rotate(-90 -20 270)">300 см</text>
+          </g>
+
+          <!-- Ergonomic Height Guides on Elevation -->
+          <g id="guides-elev" style="display:none" pointer-events="none">
+            <line x1="-10" y1="200" x2="630" y2="200" stroke="#00e5ff" stroke-width="1" stroke-dasharray="5 4"/>
+            <line x1="-10" y1="365" x2="630" y2="365" stroke="#ff9c2a" stroke-width="1" stroke-dasharray="5 4"/>
+            <text x="325" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#00e5ff">↑ 220 см — зона маскування щитка 17×16</text>
+            <text x="325" y="359" text-anchor="middle" font-size="10" font-weight="700" fill="#5ef284">↕ ЗОЛОТА ЗОНА (60–220 см): текст, телефони, QR на висоті руки</text>
+            <text x="325" y="382" text-anchor="middle" font-size="10" font-weight="700" fill="#ff9c2a">↓ 0–55 см — брудна зона (тільки графіка, без тексту)</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption>
+      <span>Пропорційна розгортка 1 см = 1 px (620 × 420 см).</span>
+      <span>На лівій колоні коробка 17×16 см повністю ховається у верхній темній шапці.</span>
+    </figcaption>
+  </figure>
+
+  <section class="notes-grid">
+    <div class="note-card">
+      <strong>1. Читабельність з 30+ м</strong>
+      «ВЕЛОСИПЕДИ ТА САМОКАТИ» збільшено вдвічі, прибрано зайві 87% / 71%, байк став більшим і виразнішим.
+    </div>
+    <div class="note-card">
+      <strong>2. Без дублю QR і «підлоги»</strong>
+      Один Viber QR на висоті руки (~80–115 см). Нижні 55 см колон чисті від тексту — не забрудняться і не перекриються великами.
+    </div>
+    <div class="note-card">
+      <strong>3. Маскування щитка 17×16</strong>
+      Коробка на лівій колоні потрапляє у верхню темну карбонову зону і не «ріже» око, як на світлому салатовому.
+    </div>
+    <div class="note-card">
+      <strong>4. Вітрина як частина фасаду</strong>
+      Прибрана стара червона наклейка, темна обклейка нижніх сендвіч-панелей + графік роботи об’єднують проріз із банерами.
+    </div>
+  </section>
+</main>
+
+<script>
+  // Auto-fit any SVG <text data-max-w="..."> so it NEVER overflows its safe container width
+  function fitAllSvgText() {
+    document.querySelectorAll('svg text[data-max-w]').forEach(el => {
+      const maxW = parseFloat(el.dataset.maxW);
+      if (!maxW) return;
+      el.removeAttribute('textLength');
+      el.removeAttribute('lengthAdjust');
+      // Measure in current font; if hidden ancestor, temporarily measure won't work well unless visible,
+      // so we store base font-size and scale cleanly when needed.
+      if (!el.dataset.baseFs) {
+        el.dataset.baseFs = el.getAttribute('font-size') || '10';
+      }
+      const baseFs = parseFloat(el.dataset.baseFs);
+      el.setAttribute('font-size', baseFs);
+      const len = el.getComputedTextLength();
+      if (len > maxW && len > 0) {
+        const ratio = maxW / len;
+        if (ratio >= 0.86) {
+          el.setAttribute('textLength', maxW.toFixed(1));
+          el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        } else {
+          el.setAttribute('font-size', (baseFs * ratio).toFixed(2));
+        }
+      }
+    });
+  }
+
+  const THEMES = {
+    'brand-dna': {
+      topBg: 'url(#t1-top-bg)',
+      leftGlowOp: 1, rightGlowOp: 1,
+      slash1: '#00e5ff', slash1Op: .12,
+      slash2: '#00e5ff', slash2Op: .5,
+      rightPanelOp: .22,
+      bikeAura: 'url(#t1-bike-glow)',
+      trim: 'url(#t1-neon-bar)',
+      veloFill: '#ffffff',
+      buFill: 'url(#t1-bu-grad)',
+      originBg: '#18222e', originStroke: '#00e5ff', originTxt: '#eaf6ff',
+      heroFill: '#ffffff',
+      svcBg: '#ffffff', svcBgOp: .07, svcTxt: '#ffae42',
+      pillarBg: 'url(#t1-pillar-bg)',
+      capFill: '#070a0e',
+      midCardOp: 0,
+      leftAccent: '#00e5ff',
+      rightAccent: '#ff2a9d',
+      leftTextMain: '#ffffff',
+      leftTextSub: '#00e5ff',
+      leftPh1: '#ffae42',
+      leftPh2: '#ffffff',
+      leftQrLbl: '#8adfff',
+      leftDiv: '#ffffff',
+      rightTextMain: '#ffffff',
+      rightTextSub: '#ff2a9d',
+      rightList: '#eef4f8',
+      rightPillBg: '#ff2a9d', rightPillBgOp: .18, rightPillStroke: '#ff2a9d',
+      rightPillT1: '#ffffff', rightPillT2: '#ffd2ec',
+      rbBoxFill: '#ffffff', rbBoxOp: .08, rbTxt: '#ffffff',
+      rbAccBg: '#ff2a9d', rbAccStroke: '#ff2a9d', rbAccTxt: '#ffae42',
+      vitLine1: '#00e5ff', vitLine2: '#ff2a9d', vitAcc: '#00e5ff'
+    },
+    'graphite-lime': {
+      topBg: 'url(#t2-top-bg)',
+      leftGlowOp: 0, rightGlowOp: 0,
+      slash1: '#9ce81a', slash1Op: .22,
+      slash2: '#9ce81a', slash2Op: .95,
+      rightPanelOp: .26,
+      bikeAura: 'url(#t2-bike-glow)',
+      trim: '#9ce81a',
+      veloFill: '#ffffff',
+      buFill: '#9ce81a',
+      originBg: '#1d281a', originStroke: '#9ce81a', originTxt: '#efffd2',
+      heroFill: '#ffffff',
+      svcBg: '#9ce81a', svcBgOp: .16, svcTxt: '#c7ff5e',
+      pillarBg: 'url(#t2-pillar-bg)',
+      capFill: '#0c1012',
+      midCardOp: 0,
+      leftAccent: '#9ce81a',
+      rightAccent: '#9ce81a',
+      leftTextMain: '#ffffff',
+      leftTextSub: '#9ce81a',
+      leftPh1: '#9ce81a',
+      leftPh2: '#ffffff',
+      leftQrLbl: '#c7ff5e',
+      leftDiv: '#9ce81a',
+      rightTextMain: '#ffffff',
+      rightTextSub: '#9ce81a',
+      rightList: '#eef5ef',
+      rightPillBg: '#9ce81a', rightPillBgOp: .18, rightPillStroke: '#9ce81a',
+      rightPillT1: '#ffffff', rightPillT2: '#d9ff91',
+      rbBoxFill: '#ffffff', rbBoxOp: .08, rbTxt: '#ffffff',
+      rbAccBg: '#9ce81a', rbAccStroke: '#9ce81a', rbAccTxt: '#d4ff78',
+      vitLine1: '#9ce81a', vitLine2: '#9ce81a', vitAcc: '#9ce81a'
+    },
+    'emerald-pro': {
+      topBg: 'url(#t3-top-bg)',
+      leftGlowOp: 0, rightGlowOp: 0,
+      slash1: '#7ce024', slash1Op: .24,
+      slash2: '#a8ff4f', slash2Op: .85,
+      rightPanelOp: .34,
+      bikeAura: 'url(#t1-bike-glow)',
+      trim: '#7ce024',
+      veloFill: '#ffffff',
+      buFill: '#9cf235',
+      originBg: '#042414', originStroke: '#7ce024', originTxt: '#e6ffd1',
+      heroFill: '#ffffff',
+      svcBg: '#031d10', svcBgOp: .55, svcTxt: '#b8ff6b',
+      pillarBg: 'url(#t3-pillar-dark)',
+      capFill: '#042414',
+      midCardOp: 1,
+      leftAccent: '#7ce024',
+      rightAccent: '#7ce024',
+      leftTextMain: '#042414',
+      leftTextSub: '#073b1f',
+      leftPh1: '#042414',
+      leftPh2: '#06331b',
+      leftQrLbl: '#042414',
+      leftDiv: '#042414',
+      rightTextMain: '#042414',
+      rightTextSub: '#06381d',
+      rightList: '#052916',
+      rightPillBg: '#042414', rightPillBgOp: .92, rightPillStroke: '#042414',
+      rightPillT1: '#ffffff', rightPillT2: '#b8ff6b',
+      rbBoxFill: '#042414', rbBoxOp: .14, rbTxt: '#042414',
+      rbAccBg: '#042414', rbAccStroke: '#042414', rbAccTxt: '#b8ff6b',
+      vitLine1: '#7ce024', vitLine2: '#7ce024', vitAcc: '#7ce024'
+    }
+  };
+
+  function setAttr(id, attr, val) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute(attr, val);
+  }
+
+  function applyTheme(name) {
+    const t = THEMES[name];
+    setAttr('top-bg-rect', 'fill', t.topBg);
+    setAttr('top-left-glow', 'opacity', t.leftGlowOp);
+    setAttr('top-right-glow', 'opacity', t.rightGlowOp);
+    setAttr('top-slash-1', 'fill', t.slash1);
+    setAttr('top-slash-1', 'opacity', t.slash1Op);
+    setAttr('top-slash-2', 'fill', t.slash2);
+    setAttr('top-slash-2', 'opacity', t.slash2Op);
+    setAttr('top-right-panel', 'opacity', t.rightPanelOp);
+    setAttr('top-bike-aura', 'fill', t.bikeAura);
+    setAttr('top-trim-t', 'fill', t.trim);
+    setAttr('top-trim-b', 'fill', t.trim);
+    setAttr('top-velo-txt', 'fill', t.veloFill);
+    setAttr('top-bu-txt', 'fill', t.buFill);
+    setAttr('origin-pill', 'fill', t.originBg);
+    setAttr('origin-pill', 'stroke', t.originStroke);
+    setAttr('origin-txt', 'fill', t.originTxt);
+    setAttr('hero-offer', 'fill', t.heroFill);
+    setAttr('svc-bar-bg', 'fill', t.svcBg);
+    setAttr('svc-bar-bg', 'fill-opacity', t.svcBgOp);
+    setAttr('svc-bar-txt', 'fill', t.svcTxt);
+
+    // Left pillar
+    setAttr('left-bg', 'fill', t.pillarBg);
+    setAttr('left-top-cap', 'fill', t.capFill);
+    setAttr('left-bot-cap', 'fill', t.capFill);
+    setAttr('left-mid-card', 'opacity', t.midCardOp);
+    setAttr('left-top-line', 'stroke', t.leftAccent);
+    setAttr('left-edge-bar', 'fill', t.leftAccent);
+    setAttr('left-edge-glow', 'fill', t.leftAccent);
+    setAttr('left-icon', 'color', t.midCardOp ? '#042414' : t.leftAccent);
+    setAttr('left-h1', 'fill', t.leftTextMain);
+    setAttr('left-h2', 'fill', t.leftTextSub);
+    setAttr('left-div1', 'stroke', t.leftDiv);
+    setAttr('left-ph1', 'fill', t.leftPh1);
+    setAttr('left-ph2', 'fill', t.leftPh2);
+    setAttr('left-qr-lbl', 'fill', t.leftQrLbl);
+    setAttr('left-bot-slash1', 'fill', t.leftAccent);
+    setAttr('left-bot-slash2', 'fill', t.leftAccent);
+
+    // Right pillar
+    setAttr('right-bg', 'fill', t.pillarBg);
+    setAttr('right-top-cap', 'fill', t.capFill);
+    setAttr('right-bot-cap', 'fill', t.capFill);
+    setAttr('right-mid-card', 'opacity', t.midCardOp);
+    setAttr('right-top-line', 'stroke', t.rightAccent);
+    setAttr('right-edge-bar', 'fill', t.rightAccent);
+    setAttr('right-edge-glow', 'fill', t.rightAccent);
+    setAttr('right-top-icon', 'color', t.rightAccent);
+    setAttr('right-a-h1', 'fill', t.rightTextMain);
+    setAttr('right-a-sub', 'fill', t.rightTextSub);
+    setAttr('right-a-div', 'stroke', t.leftDiv);
+    setAttr('right-a-list', 'fill', t.rightList);
+    setAttr('right-a-pill', 'fill', t.rightPillBg);
+    setAttr('right-a-pill', 'fill-opacity', t.rightPillBgOp);
+    setAttr('right-a-pill', 'stroke', t.rightPillStroke);
+    setAttr('right-a-p1', 'fill', t.rightPillT1);
+    setAttr('right-a-p2', 'fill', t.rightPillT2);
+
+    setAttr('right-b-h1', 'fill', t.rightTextMain);
+    setAttr('right-b-div', 'stroke', t.leftDiv);
+    document.querySelectorAll('.rb-box').forEach(el => {
+      el.setAttribute('fill', t.rbBoxFill);
+      el.setAttribute('fill-opacity', t.rbBoxOp);
+    });
+    document.querySelectorAll('.rb-txt').forEach(el => el.setAttribute('fill', t.rbTxt));
+    document.querySelectorAll('.rb-box-accent').forEach(el => {
+      el.setAttribute('fill', t.rbAccBg);
+      el.setAttribute('fill-opacity', t.midCardOp ? .92 : .22);
+      el.setAttribute('stroke', t.rbAccStroke);
+    });
+    document.querySelectorAll('.rb-txt-accent').forEach(el => el.setAttribute('fill', t.rbAccTxt));
+
+    setAttr('right-bot-slash1', 'fill', t.rightAccent);
+    setAttr('right-bot-slash2', 'fill', t.rightAccent);
+
+    // Vitrine sync
+    setAttr('vit-line-1', 'fill', t.vitLine1);
+    setAttr('vit-line-2', 'fill', t.vitLine2);
+    setAttr('vit-accent-1', 'fill', t.vitAcc);
+  }
+
+  function render() {
+    const theme = document.querySelector('input[name="theme"]:checked').value;
+    applyTheme(theme);
+
+    const view = document.querySelector('input[name="view"]:checked').value;
+    document.getElementById('photo').hidden = view !== 'photo';
+    document.getElementById('elevation').hidden = view !== 'elevation';
+
+    const rcopy = document.querySelector('input[name="rcopy"]:checked').value;
+    document.getElementById('right-copy-electro').style.display = rcopy === 'electro' ? '' : 'none';
+    document.getElementById('right-copy-sketch').style.display = rcopy === 'sketch' ? '' : 'none';
+
+    document.querySelectorAll('input[data-layer]').forEach(cb => {
+      document.querySelectorAll('[data-banner="' + cb.dataset.layer + '"]').forEach(el => {
+        el.style.display = cb.checked ? '' : 'none';
+      });
+    });
+
+    const vit = document.getElementById('opt-vitrine').checked;
+    document.getElementById('vitrine-photo-layer').style.display = vit ? '' : 'none';
+
+    const dusk = document.getElementById('opt-dusk').checked;
+    document.getElementById('photo-stage').classList.toggle('dusk-mode', dusk);
+
+    const guides = document.getElementById('opt-guides').checked;
+    document.getElementById('guides-photo').style.display = guides ? '' : 'none';
+    document.getElementById('guides-elev').style.display = guides ? '' : 'none';
+
+    fitAllSvgText();
+  }
+
+  document.querySelectorAll('input').forEach(inp => inp.addEventListener('change', render));
+  window.addEventListener('pageshow', render);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitAllSvgText);
+  }
+  render();
+</script>
+</body>
+</html>
