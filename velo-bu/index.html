@@ -35,10 +35,10 @@
   }
 
   /* Style cards */
-  .themes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 12px; }
+  .themes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
   .theme-card {
-    position: relative; display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px;
-    padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
+    position: relative; display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px;
+    padding: 8px 9px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s;
   }
   .theme-card:hover { background: var(--surface-2); }
@@ -47,9 +47,9 @@
     box-shadow: 0 0 0 1px rgba(130, 238, 36, .3);
   }
   .theme-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .swatch { width: 64px; height: 40px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); display: block; }
-  .theme-meta b { display: block; font-size: 12.8px; font-weight: 800; color: var(--text); }
-  .theme-meta small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); line-height: 1.28; }
+  .swatch { width: 52px; height: 34px; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); display: block; }
+  .theme-meta b { display: block; font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .theme-meta small { display: block; margin-top: 2px; font-size: 10.5px; color: var(--muted); line-height: 1.25; }
 
   /* Toolbar */
   .toolbar {
@@ -204,15 +204,16 @@
     <g id="panel-top" clip-path="url(#clip-top)">
       <rect id="top-base" width="620" height="120" fill="url(#g-street-green)"/>
       <rect width="620" height="120" fill="url(#speed-tex)"/>
-      <rect class="perf-only" width="620" height="120" fill="url(#perf-topo)" opacity="0"/>
+      <rect id="top-full-perf" width="620" height="120" fill="url(#perf-dots)" opacity="0"/>
+      <rect id="top-topo-only" width="620" height="120" fill="url(#perf-topo)" opacity="0"/>
 
       <!-- Left & Right Dynamic Lime Wings -->
       <path id="top-wing-l" d="M0 0 H94 L72 120 H0 Z" fill="url(#g-lime-bright)" opacity="0"/>
-      <path id="top-wing-l-perf" class="perf-only" d="M0 0 H94 L72 120 H0 Z" fill="url(#perf-dots)" opacity="0"/>
+      <path id="top-wing-l-perf" class="perf-wings" d="M0 0 H94 L72 120 H0 Z" fill="url(#perf-dots)" opacity="0"/>
       <path id="top-wing-l-edge" d="M96 0 H102 L80 120 H74 Z" fill="#a8ff47" opacity="0"/>
 
       <path id="top-wing-r" d="M414 0 H620 V120 H388 Z" fill="url(#g-lime-bright)" opacity="0"/>
-      <path id="top-wing-r-perf" class="perf-only" d="M414 0 H620 V120 H388 Z" fill="url(#perf-dots)" opacity="0"/>
+      <path id="top-wing-r-perf" class="perf-wings" d="M414 0 H620 V120 H388 Z" fill="url(#perf-dots)" opacity="0"/>
       <path id="top-wing-r-edge" d="M406 0 H412 L386 120 H380 Z" fill="#a8ff47" opacity="0"/>
 
       <!-- Subtle road/ground plane gradient at bottom -->
@@ -438,8 +439,27 @@
         <rect x="61" y="22" width="11" height="13" fill="#7be820"/>
       </svg>
       <div class="theme-meta">
-        <b>Перфорація Pro <span class="badge-rec">Новий</span></b>
-        <small>Точкова перфорація + роздільний бейдж + герб ключа</small>
+        <b>Перфорація · Крила</b>
+        <small>Точкова перфорація + крила + бейдж</small>
+      </div>
+    </label>
+
+    <label class="theme-card">
+      <input type="radio" name="style" value="full-perf">
+      <svg class="swatch" viewBox="0 0 76 44">
+        <rect width="76" height="44" fill="#0c1c11"/>
+        <rect x="4" y="4" width="68" height="13" fill="url(#g-street-green)"/>
+        <rect x="4" y="4" width="68" height="13" fill="url(#perf-dots)"/>
+        <rect x="4" y="17" width="13" height="23" fill="#062111"/>
+        <rect x="4" y="22" width="13" height="13" fill="#7be820"/>
+        <rect x="4" y="22" width="13" height="13" fill="url(#perf-dots)"/>
+        <rect x="61" y="17" width="11" height="23" fill="#062111"/>
+        <rect x="61" y="22" width="11" height="13" fill="#7be820"/>
+        <rect x="61" y="22" width="11" height="13" fill="url(#perf-dots)"/>
+      </svg>
+      <div class="theme-meta">
+        <b>Зелений + Перфорація <span class="badge-rec">5</span></b>
+        <small>Стиль №1 з точковою перфорацією</small>
       </div>
     </label>
   </div>
@@ -510,7 +530,7 @@
     </div>
     <figcaption>
       <span>Розміри 1:1: верх <strong>620 × 120 см</strong>, ліво <strong>110 × 300 см</strong> (виріз 17×16 см), право <strong>80 × 300 см</strong>.</span>
-      <span>Перемикайте 3 кольорові стилі зверху ↑</span>
+      <span>Перемикайте 5 кольорових стилів зверху ↑</span>
     </figcaption>
   </figure>
 
@@ -583,9 +603,11 @@
   }
 
   function applyStyle(mode) {
-    const isFull = mode === 'full-lime';
+    const isFull = mode === 'full-lime' || mode === 'full-perf';
     const isCarbon = mode === 'carbon-lime';
-    const isPerf = mode === 'perf-pro';
+    const isPerfWings = mode === 'perf-pro';
+    const isFullPerf = mode === 'full-perf';
+    const anyPerf = isPerfWings || isFullPerf;
 
     setAttr('top-base', 'fill', isFull ? 'url(#g-street-green)' : (isCarbon ? 'url(#g-carbon-bg)' : 'url(#g-forest-deep)'));
     setAttr('top-wing-l', 'opacity', isFull ? '0' : '1');
@@ -593,12 +615,17 @@
     setAttr('top-wing-r', 'opacity', isFull ? '0' : '1');
     setAttr('top-wing-r-edge', 'opacity', isFull ? '0' : '.85');
 
-    // Toggle Perforation dots, topo & split badge
-    document.querySelectorAll('.perf-only').forEach(el => {
-      el.setAttribute('opacity', isPerf ? '1' : '0');
+    // Perforation layers
+    setAttr('top-full-perf', 'opacity', isFullPerf ? '1' : '0');
+    setAttr('top-topo-only', 'opacity', isPerfWings ? '1' : '0');
+    document.querySelectorAll('.perf-wings').forEach(el => {
+      el.setAttribute('opacity', isPerfWings ? '1' : '0');
     });
-    document.getElementById('top-brand-pill').style.display = isPerf ? 'none' : '';
-    document.getElementById('top-split-pill').style.display = isPerf ? '' : 'none';
+    document.querySelectorAll('.perf-only').forEach(el => {
+      el.setAttribute('opacity', anyPerf ? '1' : '0');
+    });
+    document.getElementById('top-brand-pill').style.display = isPerfWings ? 'none' : '';
+    document.getElementById('top-split-pill').style.display = isPerfWings ? '' : 'none';
 
     setAttr('top-pill-bg', 'fill', isFull ? '#062111' : '#82ee24');
     setAttr('top-pill-bg', 'fill-opacity', isFull ? '.82' : '.16');
