@@ -224,9 +224,9 @@
     border: 0;
     background: transparent;
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 9px 6px;
     font: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     color: var(--dim);
     cursor: pointer;
@@ -234,10 +234,11 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
+    white-space: nowrap;
     transition: background .18s ease, color .18s ease, box-shadow .18s ease;
   }
   .mode-tab small {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     opacity: .78;
   }
@@ -440,6 +441,111 @@
     box-shadow: 0 6px 18px rgba(18, 22, 36, .18);
   }
   .banner-slot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  .banner-slot.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Compare-all-7 phone screen (default 1st screen, no map) */
+  .compare-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    background: linear-gradient(180deg, #f6f7fb 0%, #ebedf4 100%);
+    padding: 10.2% 2.6% 5.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4%;
+    transition: opacity .26s ease;
+  }
+  .compare-screen.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .compare-screen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+    margin-bottom: 1px;
+  }
+  .compare-screen-head span {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #16181e;
+  }
+  .compare-screen-head em {
+    font-style: normal;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--nb);
+  }
+  .compare-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.35%;
+    min-height: 0;
+  }
+  .phone-mini-row {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform .15s ease;
+  }
+  .phone-mini-row:hover {
+    transform: scale(1.015);
+  }
+  .phone-mini-row:focus-visible {
+    outline: 2px solid var(--nb);
+    outline-offset: 1px;
+    border-radius: 8px;
+  }
+  .phone-mini-num {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
+    background: #1a1d26;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: .02em;
+    transition: background .16s ease, box-shadow .16s ease;
+  }
+  .phone-mini-row.is-active .phone-mini-num {
+    background: var(--nb);
+    box-shadow: 0 2px 8px rgba(200, 16, 46, .42);
+  }
+  .phone-mini-frame {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 1200 / 300;
+    border-radius: 3% / 12%;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(18, 22, 36, .16);
+  }
+  .phone-mini-frame img {
     width: 100%;
     height: 100%;
     object-fit: fill;
@@ -1025,19 +1131,23 @@
     <!-- LEFT: Interactive Smartphone Preview -->
     <div class="phone-col">
       <div class="mode-tabs" role="tablist" aria-label="Платформа перегляду">
-        <button class="mode-tab" id="tab-web" role="tab" aria-selected="true" aria-controls="phone-screen" type="button">
-          <span>Сайт trans-gps.cv.ua</span>
-          <small>Анімований WebP</small>
+        <button class="mode-tab" id="tab-all" role="tab" aria-selected="true" aria-controls="phone-screen" type="button">
+          <span>Усі 7 разом</span>
+          <small>Порівняння</small>
+        </button>
+        <button class="mode-tab" id="tab-web" role="tab" aria-selected="false" aria-controls="phone-screen" type="button">
+          <span>На карті</span>
+          <small>trans-gps.cv.ua</small>
         </button>
         <button class="mode-tab" id="tab-app" role="tab" aria-selected="false" aria-controls="phone-screen" type="button">
-          <span>Додаток iOS / Android</span>
-          <small>Анімований WebP</small>
+          <span>Додаток</span>
+          <small>iOS / Android</small>
         </button>
       </div>
 
       <p class="phone-hint">
         <span class="dot" aria-hidden="true"></span>
-        <span>Натисніть на банер у телефоні, щоб перевірити перехід на сайт</span>
+        <span id="phone-hint-text">Натисніть на будь-який банер у телефоні, щоб побачити його на карті</span>
       </p>
 
       <div class="phone-wrap">
@@ -1054,11 +1164,20 @@
               </div>
             </div>
 
-            <img class="screen-img" id="img-web" src="assets/screen-web.jpg" alt="Скріншот сайту trans-gps.cv.ua з картою маршрутів Чернівців" width="720" height="1560">
+            <!-- 1st Screen (Default): All 7 banners stacked top-to-bottom without map -->
+            <div class="compare-screen" id="compare-screen" aria-label="Усі 7 банерів одночасно для порівняння">
+              <div class="compare-screen-head">
+                <span>New Balance · 7 варіантів</span>
+                <em>Тап → на карті</em>
+              </div>
+              <div class="compare-stack" id="phone-compare-stack"></div>
+            </div>
+
+            <img class="screen-img is-hidden" id="img-web" src="assets/screen-web.jpg" alt="Скріншот сайту trans-gps.cv.ua з картою маршрутів Чернівців" width="720" height="1560">
             <img class="screen-img is-hidden" id="img-app" src="assets/screen-app.jpg" alt="Скріншот мобільного додатку TransGPS Чернівці" width="720" height="1560" fetchpriority="low">
 
             <!-- Active Client Banner placed in exact TransGPS ad slot -->
-            <a class="banner-slot" id="banner-slot" href="https://newbalance.ua/" target="_blank" rel="noopener" title="Відкрити newbalance.ua">
+            <a class="banner-slot is-hidden" id="banner-slot" href="https://newbalance.ua/" target="_blank" rel="noopener" title="Відкрити newbalance.ua">
               <div class="banner-slot-frame">
                 <img id="slot-banner-img" src="banners/v1.webp" alt="Рекламний банер New Balance Чернівці — ТРЦ DEPO't, 1 поверх" width="1200" height="300" fetchpriority="high">
               </div>
@@ -1233,9 +1352,14 @@
   ];
 
   let activeId = 1;
+  let currentPlatform = 'all';
 
+  const tabAll = document.getElementById('tab-all');
   const tabWeb = document.getElementById('tab-web');
   const tabApp = document.getElementById('tab-app');
+  const compareScreen = document.getElementById('compare-screen');
+  const compareStack = document.getElementById('phone-compare-stack');
+  const phoneHintText = document.getElementById('phone-hint-text');
   const imgWeb = document.getElementById('img-web');
   const imgApp = document.getElementById('img-app');
   const slot = document.getElementById('banner-slot');
@@ -1249,6 +1373,23 @@
 
   function buildUI() {
     VARIANTS.forEach((v) => {
+      // Phone screen compare-all-7 row
+      const miniRow = document.createElement('button');
+      miniRow.type = 'button';
+      miniRow.className = 'phone-mini-row' + (v.id === activeId ? ' is-active' : '');
+      miniRow.dataset.id = v.id;
+      miniRow.title = `Варіант ${v.num}: ${v.title} — натисніть, щоб відкрити на карті`;
+      miniRow.innerHTML = `
+        <span class="phone-mini-num">${v.num}</span>
+        <span class="phone-mini-frame">
+          <img class="phone-compare-img" data-src="${v.src}" src="${v.src}" alt="Варіант ${v.num}" width="1200" height="300">
+        </span>
+      `;
+      miniRow.addEventListener('click', () => {
+        selectVariant(v.id, false, true);
+      });
+      compareStack.appendChild(miniRow);
+
       // Quick pill
       const pill = document.createElement('button');
       pill.type = 'button';
@@ -1257,7 +1398,7 @@
       pill.textContent = v.num;
       pill.title = `Варіант ${v.num}: ${v.title}`;
       pill.setAttribute('aria-pressed', String(v.id === activeId));
-      pill.addEventListener('click', () => selectVariant(v.id, false));
+      pill.addEventListener('click', () => selectVariant(v.id, false, false));
       quickPills.appendChild(pill);
 
       // Full gallery card
@@ -1283,14 +1424,14 @@
       `;
 
       card.querySelectorAll('[data-try]').forEach((el) => {
-        el.addEventListener('click', () => selectVariant(v.id, true));
+        el.addEventListener('click', () => selectVariant(v.id, true, true));
       });
 
       galleryList.appendChild(card);
     });
   }
 
-  function selectVariant(id, scrollToPhone) {
+  function selectVariant(id, scrollToPhone, switchToMap) {
     const v = VARIANTS.find((x) => x.id === id) || VARIANTS[0];
     activeId = v.id;
     const bust = `${v.src}?t=${Date.now()}`;
@@ -1304,6 +1445,10 @@
       btn.setAttribute('aria-pressed', String(Number(btn.dataset.id) === activeId));
     });
 
+    compareStack.querySelectorAll('.phone-mini-row').forEach((row) => {
+      row.classList.toggle('is-active', Number(row.dataset.id) === activeId);
+    });
+
     galleryList.querySelectorAll('.variant-card').forEach((card) => {
       const isAct = Number(card.dataset.id) === activeId;
       card.classList.toggle('is-active', isAct);
@@ -1313,30 +1458,47 @@
       }
     });
 
+    if (switchToMap && currentPlatform === 'all') {
+      setPlatform('web');
+    }
+
     if (scrollToPhone) {
       previewTop.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
   function setPlatform(mode) {
+    currentPlatform = mode;
+    const isAll = mode === 'all';
+    const isWeb = mode === 'web';
     const isApp = mode === 'app';
-    tabWeb.setAttribute('aria-selected', String(!isApp));
+
+    tabAll.setAttribute('aria-selected', String(isAll));
+    tabWeb.setAttribute('aria-selected', String(isWeb));
     tabApp.setAttribute('aria-selected', String(isApp));
-    imgWeb.classList.toggle('is-hidden', isApp);
+
+    compareScreen.classList.toggle('is-hidden', !isAll);
+    imgWeb.classList.toggle('is-hidden', !isWeb);
     imgApp.classList.toggle('is-hidden', !isApp);
+    slot.classList.toggle('is-hidden', isAll);
     slot.classList.toggle('is-app', isApp);
+
+    phoneHintText.textContent = isAll
+      ? 'Натисніть на будь-який банер у телефоні, щоб побачити його на карті'
+      : 'Натисніть на банер у телефоні, щоб перевірити перехід на сайт';
   }
 
+  tabAll.addEventListener('click', () => setPlatform('all'));
   tabWeb.addEventListener('click', () => setPlatform('web'));
   tabApp.addEventListener('click', () => setPlatform('app'));
 
   document.getElementById('btn-replay-active').addEventListener('click', () => {
-    selectVariant(activeId, false);
+    selectVariant(activeId, false, false);
   });
 
   document.getElementById('btn-sync-all').addEventListener('click', () => {
     const stamp = Date.now();
-    document.querySelectorAll('.gallery-banner-img').forEach((img) => {
+    document.querySelectorAll('.gallery-banner-img, .phone-compare-img').forEach((img) => {
       img.src = `${img.dataset.src}?s=${stamp}`;
     });
     const cur = VARIANTS.find((x) => x.id === activeId) || VARIANTS[0];
@@ -1345,6 +1507,7 @@
   });
 
   buildUI();
+  setPlatform('all');
 </script>
 </body>
 </html>
