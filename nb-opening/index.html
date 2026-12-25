@@ -283,6 +283,26 @@
     flex-shrink: 0;
   }
 
+  .phone-variants {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    max-width: 368px;
+    background: #fff;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(20, 24, 40, .06);
+  }
+  .phone-variants .v-pill {
+    min-width: 0;
+    width: 100%;
+    height: 36px;
+    padding: 0;
+    border-radius: 10px;
+  }
+
   /* Realistic smartphone mockup (exact 1080:2340 screen aspect) */
   .phone-wrap {
     position: relative;
@@ -1150,6 +1170,8 @@
         <span id="phone-hint-text">Натисніть на будь-який банер у телефоні, щоб побачити його на карті</span>
       </p>
 
+      <div class="phone-variants" id="quick-pills" role="group" aria-label="Швидкий вибір варіанта банера"></div>
+
       <div class="phone-wrap">
         <div class="phone-shadow" aria-hidden="true"></div>
         <div class="phone-body">
@@ -1216,11 +1238,8 @@
         </p>
 
         <div class="banner-toolbar">
-          <div class="variant-pills" id="quick-pills" role="group" aria-label="Швидкий вибір варіанта банера"></div>
-          <div class="toolbar-right">
-            <button class="replay-btn" id="btn-replay-active" type="button">↻ Спочатку</button>
-            <a class="target-link" href="https://newbalance.ua/" target="_blank" rel="noopener">newbalance.ua ↗</a>
-          </div>
+          <button class="replay-btn" id="btn-replay-active" type="button">↻ Спочатку</button>
+          <a class="target-link" href="https://newbalance.ua/" target="_blank" rel="noopener">newbalance.ua ↗</a>
         </div>
       </div>
 
@@ -1398,7 +1417,7 @@
       pill.textContent = v.num;
       pill.title = `Варіант ${v.num}: ${v.title}`;
       pill.setAttribute('aria-pressed', String(v.id === activeId));
-      pill.addEventListener('click', () => selectVariant(v.id, false, false));
+      pill.addEventListener('click', () => selectVariant(v.id, false, true));
       quickPills.appendChild(pill);
 
       // Full gallery card
