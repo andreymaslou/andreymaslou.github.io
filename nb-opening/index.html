@@ -190,12 +190,11 @@
     transform: translateY(-1px);
   }
 
-  /* ---------- MAIN GRID ---------- */
+  /* ---------- MAIN SHOWCASE (CENTERED PHONE) ---------- */
   .showcase-grid {
-    display: grid;
-    grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 44px);
-    align-items: start;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
     scroll-margin-top: 20px;
   }
 
@@ -1210,68 +1209,6 @@
         </div>
       </div>
     </div>
-
-    <!-- RIGHT: Active Zoomed Banner + Quick Switcher + TransGPS Benefits -->
-    <div class="details-col">
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Активний варіант у телефоні</h2>
-          <span class="active-chip" id="active-chip">Варіант 01 із 07</span>
-        </div>
-
-        <div class="client-row">
-          <div class="nb-logo-badge">
-            <img src="assets/nb-mark.svg" alt="New Balance" width="46" height="22">
-          </div>
-          <div class="client-meta">
-            <strong>New Balance · Офіційне відкриття у Чернівцях</strong>
-            <span>ТРЦ DEPO't · 1 поверх · Незабаром відкриття · Тільки оригінал</span>
-          </div>
-        </div>
-
-        <a class="banner-stage" href="https://newbalance.ua/" target="_blank" rel="noopener" title="Відкрити newbalance.ua">
-          <img id="zoom-banner-img" src="banners/v1.webp" alt="Крупний перегляд обраного банера New Balance" width="1200" height="300">
-        </a>
-
-        <p class="active-desc" id="active-desc">
-          <strong>«Тільки оригінал» · Динамічний 6-актний ритм.</strong> Політерні появи «Тільки оригінал» та «Чернівці — на старт!», швидка колода плашок з асортиментом і фінал «ТРЦ DEPO't · 1 поверх — Незабаром відкриття».
-        </p>
-
-        <div class="banner-toolbar">
-          <button class="replay-btn" id="btn-replay-active" type="button">↻ Спочатку</button>
-          <a class="target-link" href="https://newbalance.ua/" target="_blank" rel="noopener">newbalance.ua ↗</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title">Як працює розміщення у TransGPS</h2>
-        </div>
-        <div class="features">
-          <article class="feat">
-            <div class="feat-ico" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <h3>Анімація на всіх 3 платформах</h3>
-            <p>Один анімований банер одночасно працює на сайті <strong>trans-gps.cv.ua</strong>, а також у додатках iOS та Android.</p>
-          </article>
-          <article class="feat">
-            <div class="feat-ico" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-            </div>
-            <h3>Заміна банера хоч щодня</h3>
-            <p>Банери можливо замінювати хоч раз на день залежно від існуючих акцій, новинок або сезонних пропозицій.</p>
-          </article>
-          <article class="feat">
-            <div class="feat-ico" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
-            </div>
-            <h3>Щотижневий звіт</h3>
-            <p>Надаємо регулярну статистику показів та кліків, а кожен тап веде мешканців і гостей Чернівців прямо на newbalance.ua.</p>
-          </article>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ALL 7 VARIANTS LIVE ON ONE PAGE -->
@@ -1383,9 +1320,6 @@
   const imgApp = document.getElementById('img-app');
   const slot = document.getElementById('banner-slot');
   const slotImg = document.getElementById('slot-banner-img');
-  const zoomImg = document.getElementById('zoom-banner-img');
-  const activeChip = document.getElementById('active-chip');
-  const activeDesc = document.getElementById('active-desc');
   const quickPills = document.getElementById('quick-pills');
   const galleryList = document.getElementById('gallery-list');
   const previewTop = document.getElementById('preview-top');
@@ -1456,9 +1390,6 @@
     const bust = `${v.src}?t=${Date.now()}`;
 
     slotImg.src = bust;
-    zoomImg.src = bust;
-    activeChip.textContent = `Варіант ${v.num} із 07`;
-    activeDesc.innerHTML = `<strong>${v.title}.</strong> ${v.desc}`;
 
     quickPills.querySelectorAll('.v-pill').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(Number(btn.dataset.id) === activeId));
@@ -1511,10 +1442,6 @@
   tabWeb.addEventListener('click', () => setPlatform('web'));
   tabApp.addEventListener('click', () => setPlatform('app'));
 
-  document.getElementById('btn-replay-active').addEventListener('click', () => {
-    selectVariant(activeId, false, false);
-  });
-
   document.getElementById('btn-sync-all').addEventListener('click', () => {
     const stamp = Date.now();
     document.querySelectorAll('.gallery-banner-img, .phone-compare-img').forEach((img) => {
@@ -1522,7 +1449,6 @@
     });
     const cur = VARIANTS.find((x) => x.id === activeId) || VARIANTS[0];
     slotImg.src = `${cur.src}?s=${stamp}`;
-    zoomImg.src = `${cur.src}?s=${stamp}`;
   });
 
   buildUI();
