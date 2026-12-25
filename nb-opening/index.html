@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Balance Чернівці — 7 варіантів банера у TransGPS</title>
+<meta name="description" content="Інтерактивний перегляд 7 анімованих варіантів рекламного банера відкриття New Balance у ТРЦ DEPO't (Чернівці) на сайті та в додатках TransGPS.">
+<link rel="icon" type="image/png" href="assets/tg-logo-clean.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="TransGPS · Чернівці">
+<meta property="og:title" content="New Balance Чернівці — 7 варіантів банера у TransGPS">
+<meta property="og:description" content="Оберіть варіант анімованого банера відкриття New Balance у ТРЦ DEPO't (1 поверх) та перевірте його наживо в телефоні.">
+<meta property="og:image" content="https://andreymaslou.github.io/nb-opening/og-preview.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Balance Чернівці — 7 варіантів банера у TransGPS">
+<meta name="twitter:description" content="Оберіть варіант анімованого банера відкриття New Balance у ТРЦ DEPO't (1 поверх) та перевірте його наживо в телефоні.">
+<meta name="twitter:image" content="https://andreymaslou.github.io/nb-opening/og-preview.jpg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e3101f;
+    --red-deep: #b80710;
+    --nb: #c8102e;
+    --nb-deep: #8f0a20;
+    --ink: #16181e;
+    --dim: #5a6272;
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --line: rgba(22, 24, 30, .09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(200, 16, 46, .09) 0%, rgba(200, 16, 46, 0) 42%),
+      radial-gradient(circle at 88% 68%, rgba(22, 24, 30, .05) 0%, rgba(22, 24, 30, 0) 40%),
+      linear-gradient(180deg, #ffffff 0%, #f4f5f9 55%, #eceef5 100%);
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(22, 24, 30, .028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22, 24, 30, .028) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 38px) clamp(16px, 3vw, 32px) 52px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .hero-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: clamp(24px, 3.5vw, 38px);
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    background: #fff;
+    border: 1.5px solid rgba(227, 16, 31, .48);
+    padding: 8px 20px 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(227, 16, 31, .20), 0 0 0 3px rgba(227, 16, 31, .08), inset 0 1px 0 #fff;
+    margin-bottom: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    animation: pillBreathe 1.25s ease-in-out infinite;
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1),
+                box-shadow .2s ease,
+                border-color .2s ease;
+  }
+  .brand-pill:hover {
+    animation-play-state: paused;
+    transform: scale(1.08);
+    border-color: rgba(227, 16, 31, .78);
+    box-shadow: 0 14px 34px rgba(227, 16, 31, .32), 0 0 0 4.5px rgba(227, 16, 31, .14), inset 0 1px 0 #fff;
+  }
+  .brand-pill:active { transform: scale(0.99); }
+  .brand-pill:focus-visible {
+    outline: 2.5px solid var(--red);
+    outline-offset: 3px;
+  }
+  .brand-pill img {
+    height: 32px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+  .brand-pill-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    line-height: 1.15;
+  }
+  .brand-pill .brand-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: var(--ink);
+  }
+  .brand-pill .brand-name b { color: var(--red); }
+  .brand-pill .brand-sub {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  @keyframes pillBreathe {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 8px 22px rgba(227, 16, 31, .18), 0 0 0 2.5px rgba(227, 16, 31, .08), inset 0 1px 0 #fff;
+    }
+    50% {
+      transform: scale(1.06);
+      box-shadow: 0 14px 34px rgba(227, 16, 31, .34), 0 0 0 5px rgba(227, 16, 31, .15), inset 0 1px 0 #fff;
+    }
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 1.2rem + 2.4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    color: var(--ink);
+  }
+  h1 .accent { color: var(--nb); }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: clamp(0.95rem, 0.85rem + 0.45vw, 1.14rem);
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--dim);
+    max-width: 720px;
+  }
+  .subtitle strong { color: var(--ink); }
+
+  .quick-jump {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(200, 16, 46, .08);
+    border: 1px solid rgba(200, 16, 46, .20);
+    color: var(--nb);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .16s ease, transform .16s ease;
+  }
+  .quick-jump:hover {
+    background: rgba(200, 16, 46, .14);
+    transform: translateY(-1px);
+  }
+
+  /* ---------- MAIN GRID ---------- */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 44px);
+    align-items: start;
+    scroll-margin-top: 20px;
+  }
+
+  /* ---------- PHONE COLUMN ---------- */
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background: #fff;
+    padding: 5px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(20, 24, 40, .06);
+    gap: 5px;
+    width: 100%;
+    max-width: 368px;
+  }
+  .mode-tab {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--dim);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .mode-tab small {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: .78;
+  }
+  .mode-tab[aria-selected="true"] {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(22, 24, 30, .20);
+  }
+  .mode-tab[aria-selected="true"] small {
+    color: #ffd1d6;
+    opacity: 1;
+  }
+  .mode-tab:focus-visible {
+    outline: 2.5px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .phone-hint {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink);
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid rgba(22, 163, 74, .28);
+    box-shadow: 0 6px 18px rgba(22, 163, 74, .10);
+    max-width: 368px;
+    width: 100%;
+  }
+  .phone-hint .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, .22);
+    flex-shrink: 0;
+  }
+
+  /* Realistic smartphone mockup (exact 1080:2340 screen aspect) */
+  .phone-wrap {
+    position: relative;
+    width: min(100%, 348px);
+  }
+  .phone-shadow {
+    position: absolute;
+    inset: 22px 14px -16px;
+    border-radius: 52px;
+    background: rgba(18, 22, 36, .24);
+    filter: blur(26px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .phone-body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 10px;
+    border-radius: 44px;
+    background: linear-gradient(145deg, #2d313d 0%, #14161c 46%, #242834 100%);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, .28),
+      inset 0 -2px 3px rgba(0, 0, 0, .6),
+      0 0 0 1.5px #0f1116;
+  }
+  .phone-body::before {
+    content: "";
+    position: absolute;
+    right: -3.5px;
+    top: 22%;
+    width: 3.5px;
+    height: 11%;
+    border-radius: 0 3px 3px 0;
+    background: #2b2f3a;
+  }
+  .phone-body::after {
+    content: "";
+    position: absolute;
+    left: -3.5px;
+    top: 18%;
+    width: 3.5px;
+    height: 7%;
+    border-radius: 3px 0 0 3px;
+    background: #2b2f3a;
+    box-shadow: 0 64px 0 #2b2f3a;
+  }
+
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1080 / 2340;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .screen-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity .28s ease;
+  }
+  .screen-img.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .status-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3.62%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    z-index: 8;
+    font-size: 11px;
+    font-weight: 800;
+    color: #16181e;
+  }
+  .status-bar .island {
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    width: 21%;
+    height: 58%;
+    transform: translateX(-50%);
+    background: #12141a;
+    border-radius: 999px;
+  }
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .status-icons svg {
+    height: 10px;
+    width: auto;
+    display: block;
+  }
+
+  .home-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 1%;
+    width: 32%;
+    height: 4px;
+    transform: translateX(-50%);
+    background: rgba(22, 24, 30, .28);
+    border-radius: 999px;
+    z-index: 8;
+  }
+
+  /* Exact TransGPS banner slot inside screen — NO outer red border */
+  .banner-slot {
+    position: absolute;
+    z-index: 10;
+    display: block;
+    border-radius: 3% / 12%;
+    overflow: visible;
+    text-decoration: none;
+    transition: left .32s cubic-bezier(.22, 1, .36, 1),
+                top .32s cubic-bezier(.22, 1, .36, 1),
+                width .32s cubic-bezier(.22, 1, .36, 1),
+                height .32s cubic-bezier(.22, 1, .36, 1),
+                transform .2s ease;
+    left: 1.76%;
+    top: 10.64%;
+    width: 96.49%;
+    height: 10.94%;
+  }
+  .banner-slot.is-app {
+    left: 2.30%;
+    top: 3.68%;
+    width: 95.38%;
+    height: 10.60%;
+  }
+  .banner-slot:hover {
+    transform: scale(1.018);
+  }
+
+  .banner-slot-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 3% / 12%;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: 0 6px 18px rgba(18, 22, 36, .18);
+  }
+  .banner-slot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  /* ---------- INFO & ZOOMED BANNER COLUMN ---------- */
+  .details-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(18px, 2.5vw, 26px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .9) inset,
+      0 14px 36px rgba(20, 24, 40, .06);
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: clamp(1.05rem, 0.96rem + 0.35vw, 1.25rem);
+    font-weight: 900;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .active-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(200, 16, 46, .09);
+    color: var(--nb);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+
+  .client-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(108deg, #13151b 0%, #3a0913 58%, #15171e 100%);
+    border: 1px solid rgba(200, 16, 46, .34);
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .nb-logo-badge {
+    background: #fff;
+    border-radius: 11px;
+    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .24);
+  }
+  .nb-logo-badge img {
+    height: 22px;
+    width: auto;
+    display: block;
+  }
+  .client-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .client-meta strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .client-meta span {
+    display: block;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, .82);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Active zoomed banner preview */
+  .banner-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1200 / 300;
+    border-radius: 3% / 12%;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: 0 12px 30px rgba(20, 24, 40, .14);
+    display: block;
+  }
+  .banner-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  .active-desc {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--dim);
+    font-weight: 500;
+  }
+  .active-desc strong {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .banner-toolbar {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .variant-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .v-pill {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    min-width: 40px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color .16s ease, background .16s ease, color .16s ease, transform .14s ease;
+  }
+  .v-pill:hover {
+    border-color: rgba(200, 16, 46, .45);
+    color: var(--nb);
+    transform: translateY(-1px);
+  }
+  .v-pill[aria-pressed="true"] {
+    background: var(--nb);
+    border-color: var(--nb);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(200, 16, 46, .28);
+  }
+  .v-pill:focus-visible {
+    outline: 2.5px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .toolbar-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .replay-btn {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: #f8f9fc;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .16s ease, border-color .16s ease, transform .14s ease;
+  }
+  .replay-btn:hover {
+    background: #fff;
+    border-color: rgba(22, 24, 30, .28);
+    transform: translateY(-1px);
+  }
+  .target-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--nb);
+    text-decoration: none;
+  }
+  .target-link:hover { text-decoration: underline; }
+
+  /* Feature list */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .feat {
+    background: #f8f9fc;
+    border: 1px solid rgba(22, 24, 30, .06);
+    border-radius: 16px;
+    padding: 14px 15px;
+  }
+  .feat-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(200, 16, 46, .09);
+    color: var(--nb);
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+  }
+  .feat h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .feat p {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  /* ---------- ALL 7 BANNERS GALLERY ---------- */
+  .gallery-section {
+    margin-top: clamp(32px, 4.5vw, 50px);
+    scroll-margin-top: 20px;
+  }
+  .gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .gallery-head h2 {
+    font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.9rem);
+    font-weight: 900;
+    letter-spacing: -.025em;
+    color: var(--ink);
+  }
+  .gallery-head h2 span { color: var(--nb); }
+  .gallery-head p {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dim);
+  }
+
+  .gallery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .variant-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(14px, 2vw, 22px);
+    box-shadow: 0 10px 28px rgba(20, 24, 40, .05);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .18s ease;
+  }
+  .variant-card:hover {
+    border-color: rgba(200, 16, 46, .35);
+    box-shadow: 0 14px 36px rgba(20, 24, 40, .09);
+  }
+  .variant-card.is-active {
+    border-color: var(--nb);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, .12), 0 16px 38px rgba(200, 16, 46, .12);
+  }
+
+  .variant-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+  .variant-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .variant-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .04em;
+  }
+  .variant-card.is-active .variant-num {
+    background: var(--nb);
+  }
+  .variant-title {
+    font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.15rem);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -.015em;
+  }
+  .variant-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f3f8;
+    color: var(--dim);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .try-btn {
+    appearance: none;
+    border: 1.5px solid rgba(200, 16, 46, .35);
+    background: #fff;
+    color: var(--nb);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .16s ease, color .16s ease, border-color .16s ease, transform .14s ease;
+    white-space: nowrap;
+  }
+  .try-btn:hover {
+    background: var(--nb);
+    border-color: var(--nb);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .variant-card.is-active .try-btn {
+    background: var(--nb);
+    border-color: var(--nb);
+    color: #fff;
+  }
+  .try-btn:focus-visible {
+    outline: 2.5px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .variant-preview-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    width: 100%;
+    display: block;
+    cursor: pointer;
+    border-radius: 3% / 12%;
+    overflow: hidden;
+    aspect-ratio: 1200 / 300;
+    box-shadow: 0 10px 26px rgba(18, 22, 36, .12);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .variant-preview-btn:hover {
+    transform: scale(1.005);
+    box-shadow: 0 14px 32px rgba(18, 22, 36, .18);
+  }
+  .variant-preview-btn:focus-visible {
+    outline: 3px solid var(--nb);
+    outline-offset: 3px;
+  }
+  .variant-preview-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+
+  .variant-desc {
+    margin-top: 11px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--dim);
+    font-weight: 500;
+  }
+
+  /* ---------- CONTACT CTA CARD ---------- */
+  .cta-wrap {
+    margin-top: 28px;
+  }
+  .cta-card {
+    background: linear-gradient(125deg, #16181f 0%, #3a0913 58%, #161920 100%);
+    color: #fff;
+    border: 1px solid rgba(200, 16, 46, .38);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .cta-left .kicker {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #ff99a8;
+    margin-bottom: 4px;
+  }
+  .cta-left h2 {
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .cta-left p {
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .80);
+    max-width: 600px;
+  }
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+  }
+  .cta-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 16.5px;
+    padding: 13px 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--red-deep), 0 12px 24px rgba(227, 16, 31, .35);
+    transition: transform .15s ease, filter .15s ease;
+    white-space: nowrap;
+  }
+  .cta-phone:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+  .messengers {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .76);
+  }
+
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--dim);
+  }
+
+  @media (max-width: 920px) {
+    .showcase-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .details-col {
+      width: 100%;
+      max-width: 720px;
+    }
+    .cta-actions { align-items: flex-start; }
+  }
+
+  @media (max-width: 640px) {
+    .page {
+      padding: 16px 10px 40px;
+    }
+    .card {
+      border-radius: 20px;
+      padding: 15px 13px;
+    }
+    .features { grid-template-columns: 1fr; }
+    .variant-card {
+      border-radius: 18px;
+      padding: 12px 10px 14px;
+    }
+    .variant-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .variant-meta {
+      display: contents;
+    }
+    .variant-num {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+    }
+    .try-btn {
+      grid-column: 2;
+      grid-row: 1;
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+    .variant-title {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .variant-tag {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      justify-self: start;
+      margin-top: -2px;
+    }
+    .variant-desc {
+      font-size: 12.5px;
+      margin-top: 9px;
+    }
+    .v-pill {
+      min-width: 36px;
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .brand-pill { animation: none; }
+    .brand-pill, .banner-slot, .screen-img, .mode-tab, .v-pill, .try-btn, .cta-phone, .variant-preview-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="hero-head">
+    <a class="brand-pill" href="https://trans-gps.cv.ua/" target="_blank" rel="noopener" title="Відкрити сайт TransGPS · trans-gps.cv.ua">
+      <img src="assets/tg-logo-clean.png" alt="TransGPS" width="32" height="41">
+      <span class="brand-pill-text">
+        <span class="brand-name"><b>TransGPS</b> · Чернівці</span>
+        <span class="brand-sub">ПОСИЛАННЯ НА СЕРВІС</span>
+      </span>
+    </a>
+    <h1>Варіанти <span class="accent">рекламного банера</span></h1>
+    <p class="subtitle">
+      7 анімованих концепцій відкриття <strong>New Balance</strong> у ТРЦ DEPO't (1 поверх, Чернівці) — порівнюйте всі наживо та приміряйте будь-який варіант у телефоні
+    </p>
+    <a class="quick-jump" href="#all-variants">Дивитися всі 7 варіантів нижче ↓</a>
+  </header>
+
+  <section class="showcase-grid" id="preview-top" aria-label="Інтерактивний перегляд банера у телефоні">
+    <!-- LEFT: Interactive Smartphone Preview -->
+    <div class="phone-col">
+      <div class="mode-tabs" role="tablist" aria-label="Платформа перегляду">
+        <button class="mode-tab" id="tab-web" role="tab" aria-selected="true" aria-controls="phone-screen" type="button">
+          <span>Сайт trans-gps.cv.ua</span>
+          <small>Анімований WebP</small>
+        </button>
+        <button class="mode-tab" id="tab-app" role="tab" aria-selected="false" aria-controls="phone-screen" type="button">
+          <span>Додаток iOS / Android</span>
+          <small>Анімований WebP</small>
+        </button>
+      </div>
+
+      <p class="phone-hint">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Натисніть на банер у телефоні, щоб перевірити перехід на сайт</span>
+      </p>
+
+      <div class="phone-wrap">
+        <div class="phone-shadow" aria-hidden="true"></div>
+        <div class="phone-body">
+          <div class="phone-screen" id="phone-screen">
+            <div class="status-bar" aria-hidden="true">
+              <span>12:00</span>
+              <div class="island"></div>
+              <div class="status-icons">
+                <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 4.2C4.8 1 11.2 1 15 4.2"/><path d="M3.6 7C6 5 10 5 12.4 7"/><circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <svg viewBox="0 0 24 12" fill="none"><rect x="0.8" y="1.2" width="19" height="9.6" rx="2.5" stroke="currentColor" stroke-width="1.5"/><rect x="2.6" y="3" width="14" height="6" rx="1.2" fill="currentColor"/><path d="M21.5 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+
+            <img class="screen-img" id="img-web" src="assets/screen-web.jpg" alt="Скріншот сайту trans-gps.cv.ua з картою маршрутів Чернівців" width="720" height="1560">
+            <img class="screen-img is-hidden" id="img-app" src="assets/screen-app.jpg" alt="Скріншот мобільного додатку TransGPS Чернівці" width="720" height="1560" fetchpriority="low">
+
+            <!-- Active Client Banner placed in exact TransGPS ad slot -->
+            <a class="banner-slot" id="banner-slot" href="https://newbalance.ua/" target="_blank" rel="noopener" title="Відкрити newbalance.ua">
+              <div class="banner-slot-frame">
+                <img id="slot-banner-img" src="banners/v1.webp" alt="Рекламний банер New Balance Чернівці — ТРЦ DEPO't, 1 поверх" width="1200" height="300" fetchpriority="high">
+              </div>
+            </a>
+
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Active Zoomed Banner + Quick Switcher + TransGPS Benefits -->
+    <div class="details-col">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Активний варіант у телефоні</h2>
+          <span class="active-chip" id="active-chip">Варіант 01 із 07</span>
+        </div>
+
+        <div class="client-row">
+          <div class="nb-logo-badge">
+            <img src="assets/nb-mark.svg" alt="New Balance" width="46" height="22">
+          </div>
+          <div class="client-meta">
+            <strong>New Balance · Офіційне відкриття у Чернівцях</strong>
+            <span>ТРЦ DEPO't · 1 поверх · Незабаром відкриття · Тільки оригінал</span>
+          </div>
+        </div>
+
+        <a class="banner-stage" href="https://newbalance.ua/" target="_blank" rel="noopener" title="Відкрити newbalance.ua">
+          <img id="zoom-banner-img" src="banners/v1.webp" alt="Крупний перегляд обраного банера New Balance" width="1200" height="300">
+        </a>
+
+        <p class="active-desc" id="active-desc">
+          <strong>«Тільки оригінал» · Динамічний 6-актний ритм.</strong> Політерні появи «Тільки оригінал» та «Чернівці — на старт!», швидка колода плашок з асортиментом і фінал «ТРЦ DEPO't · 1 поверх — Незабаром відкриття».
+        </p>
+
+        <div class="banner-toolbar">
+          <div class="variant-pills" id="quick-pills" role="group" aria-label="Швидкий вибір варіанта банера"></div>
+          <div class="toolbar-right">
+            <button class="replay-btn" id="btn-replay-active" type="button">↻ Спочатку</button>
+            <a class="target-link" href="https://newbalance.ua/" target="_blank" rel="noopener">newbalance.ua ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Як працює розміщення у TransGPS</h2>
+        </div>
+        <div class="features">
+          <article class="feat">
+            <div class="feat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Анімація на всіх 3 платформах</h3>
+            <p>Один анімований банер одночасно працює на сайті <strong>trans-gps.cv.ua</strong>, а також у додатках iOS та Android.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </div>
+            <h3>Заміна банера хоч щодня</h3>
+            <p>Банери можливо замінювати хоч раз на день залежно від існуючих акцій, новинок або сезонних пропозицій.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3>Щотижневий звіт</h3>
+            <p>Надаємо регулярну статистику показів та кліків, а кожен тап веде мешканців і гостей Чернівців прямо на newbalance.ua.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 7 VARIANTS LIVE ON ONE PAGE -->
+  <section class="gallery-section" id="all-variants" aria-label="Усі 7 анімованих варіантів банера">
+    <div class="gallery-head">
+      <div>
+        <h2>Усі <span>7 варіантів</span> на одній сторінці</h2>
+        <p>Кожен банер живий — натисніть на будь-який, щоб приміряти його в телефоні вгорі</p>
+      </div>
+      <button class="replay-btn" id="btn-sync-all" type="button">↻ Запустити всі синхронно</button>
+    </div>
+
+    <div class="gallery-list" id="gallery-list"></div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="cta-wrap" aria-label="Контакти для запуску реклами">
+    <div class="card cta-card">
+      <div class="cta-left">
+        <div class="kicker">Розміщення реклами у TransGPS</div>
+        <h2>Який варіант обираємо до запуску?</h2>
+        <p>За потреби об'єднаємо улюблені елементи з різних макетів, додамо точну дату відкриття або промо-пропозицію та підключимо показ по Чернівцях.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="cta-phone" href="tel:+380956649651">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          095 664 96 51
+        </a>
+        <div class="messengers">Viber · Telegram · WhatsApp</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Демо-сторінка попереднього перегляду банерів · TransGPS Чернівці · New Balance · ТРЦ DEPO't
+  </footer>
+</main>
+
+<script>
+  const VARIANTS = [
+    {
+      id: 1,
+      num: '01',
+      src: 'banners/v1.webp',
+      title: '«Тільки оригінал» · Динамічний 6-актний ритм',
+      tag: 'Динаміка · Каталог',
+      desc: 'Політерні появи «Тільки оригінал» та «Чернівці — на старт!», швидка колода плашок із кросівками, одягом та аксесуарами й фінал «ТРЦ DEPO\'t · 1 поверх — Незабаром відкриття».'
+    },
+    {
+      id: 2,
+      num: '02',
+      src: 'banners/v2.webp',
+      title: '«Тільки оригінал» · Контурна типографіка',
+      tag: 'Сміливий ритм',
+      desc: 'Контурно-заливні заголовки на весь екран, контрастний червоний слайд «Чернівці — на старт!», каскад товарних плашок та подвійний фінальний кадр з адресою ТРЦ DEPO\'t.'
+    },
+    {
+      id: 3,
+      num: '03',
+      src: 'banners/v3.webp',
+      title: '«THE DROP» · Кінематографічний реліз',
+      tag: 'Кіно · Преміум',
+      desc: 'Темний старт зі світловими імпульсами, перехід у світлий лукбук із барабаном слоганів, повільний проліт кросівка та подвійний фінал із вивіскою DEPO\'t.'
+    },
+    {
+      id: 4,
+      num: '04',
+      src: 'banners/v4.webp',
+      title: '«Чернівці — на старт!» · Ілюстрована панорама',
+      tag: 'Міський акцент',
+      desc: 'Атмосферна вечірня панорама Чернівців, три ритмічні спортивні слогани великим шрифтом, парна презентація кросівок і чітка плашка «ТРЦ DEPO\'t · 1 поверх».'
+    },
+    {
+      id: 5,
+      num: '05',
+      src: 'banners/v5.webp',
+      title: '«Спортивний трек» · Світла класика NB',
+      tag: 'Класика бренду',
+      desc: 'Світлий фірмовий стиль New Balance, вигнута червона бігова доріжка зі світловими стрічками, діагональна зміна моделей кросівок і живий акцент на логотипі DEPO\'t.'
+    },
+    {
+      id: 6,
+      num: '06',
+      src: 'banners/v6.webp',
+      title: '«Чистий старт» · Спортивний мінімалізм',
+      tag: 'Мінімалізм',
+      desc: 'Повітряна світла композиція з біговою доріжкою, великий перекидний заголовок «Незабаром відкриття / Чекаємо на тебе!» і яскравий бейдж «1 поверх».'
+    },
+    {
+      id: 7,
+      num: '07',
+      src: 'banners/v7.webp',
+      title: '«Легкий акцент» · Лаконічний трек',
+      tag: 'Лаконічний',
+      desc: 'Стриманий світлий концепт із плавною діагональною зміною кросівок, біговою траєкторією та фірмовою вивіскою ТРЦ DEPO\'t.'
+    }
+  ];
+
+  let activeId = 1;
+
+  const tabWeb = document.getElementById('tab-web');
+  const tabApp = document.getElementById('tab-app');
+  const imgWeb = document.getElementById('img-web');
+  const imgApp = document.getElementById('img-app');
+  const slot = document.getElementById('banner-slot');
+  const slotImg = document.getElementById('slot-banner-img');
+  const zoomImg = document.getElementById('zoom-banner-img');
+  const activeChip = document.getElementById('active-chip');
+  const activeDesc = document.getElementById('active-desc');
+  const quickPills = document.getElementById('quick-pills');
+  const galleryList = document.getElementById('gallery-list');
+  const previewTop = document.getElementById('preview-top');
+
+  function buildUI() {
+    VARIANTS.forEach((v) => {
+      // Quick pill
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'v-pill';
+      pill.dataset.id = v.id;
+      pill.textContent = v.num;
+      pill.title = `Варіант ${v.num}: ${v.title}`;
+      pill.setAttribute('aria-pressed', String(v.id === activeId));
+      pill.addEventListener('click', () => selectVariant(v.id, false));
+      quickPills.appendChild(pill);
+
+      // Full gallery card
+      const card = document.createElement('article');
+      card.className = 'variant-card' + (v.id === activeId ? ' is-active' : '');
+      card.dataset.id = v.id;
+
+      card.innerHTML = `
+        <div class="variant-top">
+          <div class="variant-meta">
+            <span class="variant-num">${v.num}</span>
+            <h3 class="variant-title">${v.title}</h3>
+            <span class="variant-tag">${v.tag}</span>
+          </div>
+          <button class="try-btn" type="button" data-try="${v.id}">
+            ${v.id === activeId ? 'У телефоні ✓' : 'Приміряти в телефоні ↑'}
+          </button>
+        </div>
+        <button class="variant-preview-btn" type="button" data-try="${v.id}" aria-label="Приміряти варіант ${v.num} у телефоні">
+          <img class="gallery-banner-img" data-src="${v.src}" src="${v.src}" alt="Варіант ${v.num}: ${v.title}" width="1200" height="300">
+        </button>
+        <p class="variant-desc">${v.desc}</p>
+      `;
+
+      card.querySelectorAll('[data-try]').forEach((el) => {
+        el.addEventListener('click', () => selectVariant(v.id, true));
+      });
+
+      galleryList.appendChild(card);
+    });
+  }
+
+  function selectVariant(id, scrollToPhone) {
+    const v = VARIANTS.find((x) => x.id === id) || VARIANTS[0];
+    activeId = v.id;
+    const bust = `${v.src}?t=${Date.now()}`;
+
+    slotImg.src = bust;
+    zoomImg.src = bust;
+    activeChip.textContent = `Варіант ${v.num} із 07`;
+    activeDesc.innerHTML = `<strong>${v.title}.</strong> ${v.desc}`;
+
+    quickPills.querySelectorAll('.v-pill').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.id) === activeId));
+    });
+
+    galleryList.querySelectorAll('.variant-card').forEach((card) => {
+      const isAct = Number(card.dataset.id) === activeId;
+      card.classList.toggle('is-active', isAct);
+      const tryBtn = card.querySelector('.try-btn');
+      if (tryBtn) {
+        tryBtn.textContent = isAct ? 'У телефоні ✓' : 'Приміряти в телефоні ↑';
+      }
+    });
+
+    if (scrollToPhone) {
+      previewTop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function setPlatform(mode) {
+    const isApp = mode === 'app';
+    tabWeb.setAttribute('aria-selected', String(!isApp));
+    tabApp.setAttribute('aria-selected', String(isApp));
+    imgWeb.classList.toggle('is-hidden', isApp);
+    imgApp.classList.toggle('is-hidden', !isApp);
+    slot.classList.toggle('is-app', isApp);
+  }
+
+  tabWeb.addEventListener('click', () => setPlatform('web'));
+  tabApp.addEventListener('click', () => setPlatform('app'));
+
+  document.getElementById('btn-replay-active').addEventListener('click', () => {
+    selectVariant(activeId, false);
+  });
+
+  document.getElementById('btn-sync-all').addEventListener('click', () => {
+    const stamp = Date.now();
+    document.querySelectorAll('.gallery-banner-img').forEach((img) => {
+      img.src = `${img.dataset.src}?s=${stamp}`;
+    });
+    const cur = VARIANTS.find((x) => x.id === activeId) || VARIANTS[0];
+    slotImg.src = `${cur.src}?s=${stamp}`;
+    zoomImg.src = `${cur.src}?s=${stamp}`;
+  });
+
+  buildUI();
+</script>
+</body>
+</html>
